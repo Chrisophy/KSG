@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>It's-Possible Wizard · Build Builder Guide</title>
+<style>
+:root{--bg:#0b0606;--bg2:#160909;--panel:#1d0b0b;--panel2:#260d0d;--line:#521717;--red:#ff3030;--red2:#b51d1d;--text:#eee5e5;--muted:#b9a5a5;--soft:#d8caca;--ok:#65d18a;--warn:#ffb04d;--code:#120707}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(135deg,var(--bg),#170707 55%,#090303);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 15% 10%,rgba(255,40,40,.16),transparent 32%),radial-gradient(circle at 90% 80%,rgba(160,20,20,.12),transparent 30%)}
+a{color:#ff8b8b;text-decoration:none}
+a:hover{color:#ffc1c1}
+header{position:sticky;top:0;z-index:20;background:rgba(12,5,5,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.header-inner{max-width:1500px;margin:auto;padding:16px 24px;display:flex;gap:18px;align-items:center;justify-content:space-between}
+.brand h1{margin:0;font-size:23px;letter-spacing:.5px;color:var(--red)}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lang-switch{display:inline-flex;border:1px solid #6b2020;border-radius:8px;overflow:hidden;background:#1b0909}
+.lang-switch a{padding:8px 11px;font-size:13px;color:var(--muted);border:0;border-radius:0}
+.lang-switch a.active{background:var(--red2);color:#fff;font-weight:700}
+.lang-switch a:hover{background:#3a1010;color:#fff}
+button{cursor:pointer;border:1px solid #6b2020;background:#2a0d0d;color:var(--text);border-radius:8px;padding:8px 12px;font:inherit;font-size:13px}
+button:hover{border-color:var(--red);background:#3a1010}
+.layout{max-width:1500px;margin:auto;display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px;padding:24px}
+nav{position:sticky;top:88px;align-self:start;max-height:calc(100vh - 112px);overflow:auto;border:1px solid var(--line);border-radius:14px;background:rgba(24,9,9,.9);padding:14px}
+nav h2{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:6px 8px 12px}
+#search{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #542020;background:#120707;color:var(--text);font:inherit;font-size:14px;margin-bottom:10px}
+#search:focus{outline:2px solid rgba(255,48,48,.35);border-color:var(--red)}
+nav a{display:block;padding:8px 10px;border-radius:7px;color:var(--soft);font-size:14px;border-left:2px solid transparent}
+nav a:hover{background:#2a0e0e;border-left-color:var(--red);color:#fff}
+main{min-width:0}
+.hero{border:1px solid var(--line);background:linear-gradient(120deg,#2a0d0d,#170808);border-radius:16px;padding:26px;margin-bottom:20px}
+.hero h2{margin:0 0 8px;font-size:31px;color:#fff}
+.hero p{margin:0;color:var(--muted);max-width:900px}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.quick a{display:block;background:#1b0909;border:1px solid #4a1717;border-radius:10px;padding:13px 15px}
+.quick strong{display:block;color:#fff;margin-bottom:3px}
+.quick span{font-size:13px;color:var(--muted)}
+.section{border:1px solid var(--line);background:rgba(24,9,9,.88);border-radius:14px;padding:24px;margin:0 0 18px}
+.section h2{margin:0 0 12px;color:#ff5a5a;font-size:26px;scroll-margin-top:100px}
+.section h3{margin:24px 0 8px;color:#ffd4d4;font-size:19px}
+.section h4{margin:18px 0 6px;color:#ffb0b0;font-size:16px}
+.section p,.section li{color:var(--soft)}
+.section ul,.section ol{padding-left:24px}
+.section li{margin:5px 0}
+.callout{border-left:4px solid var(--warn);background:#241407;padding:12px 15px;border-radius:8px;margin:14px 0;color:#f4d7ae}
+.callout.red{border-left-color:var(--red);background:#2a0d0d;color:#ffd0d0}
+.callout.green{border-left-color:var(--ok);background:#0d2015;color:#c7f2d7}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{border:1px solid #4a1717;background:#1b0909;border-radius:10px;padding:14px}
+.card h4{margin:0 0 6px}
+.card p{margin:0;font-size:14px;color:var(--muted)}
+pre{position:relative;background:var(--code);border:1px solid #3f1515;border-radius:10px;padding:16px;overflow:auto;color:#f3dddd;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;margin:12px 0}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#160808;border:1px solid #351111;padding:1px 5px;border-radius:4px;color:#ffd2d2}
+pre code{background:none;border:0;padding:0;color:inherit}
+.copy{position:absolute;right:10px;top:10px;padding:5px 9px;font-size:12px;background:#2c0e0e;border-color:#6a2424}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{text-align:left;border-bottom:1px solid #3d1414;padding:9px 8px;vertical-align:top}
+th{color:#ffb0b0;background:#230c0c}
+tr:hover td{background:#1f0b0b}
+.tag{display:inline-block;font-size:12px;border:1px solid #6a2424;background:#2a0d0d;color:#ffbdbd;border-radius:999px;padding:2px 8px;margin:2px 3px 2px 0}
+.steps{counter-reset:step;list-style:none;padding:0}
+.steps li{position:relative;padding:0 0 18px 44px;margin:0}
+.steps li:before{counter-increment:step;content:counter(step);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--red2);color:#fff;text-align:center;line-height:28px;font-weight:700}
+.checklist{list-style:none;padding:0}
+.checklist li{display:flex;gap:10px;align-items:flex-start;margin:8px 0;background:#1b0909;border:1px solid #3d1414;border-radius:8px;padding:9px 11px}
+.checklist input{margin-top:4px;accent-color:var(--red)}
+.progress{height:8px;background:#2a0d0d;border-radius:99px;overflow:hidden;margin:12px 0}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#8f1717,#ff4646);transition:width .2s}
+.generator{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.generator label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.generator input,.generator select,.generator textarea{width:100%;padding:9px 10px;border:1px solid #4b1b1b;border-radius:7px;background:#120707;color:var(--text);font:inherit;font-size:14px}
+.generator .wide{grid-column:1/-1}
+.generator textarea{min-height:170px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px}
+.hidden{display:none!important}
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:fixed;left:12px;top:-100px;z-index:100;background:#fff;color:#111;padding:10px 14px;border-radius:8px;font-weight:700;transition:top .15s}
+.skip:focus{top:12px}
+:focus-visible{outline:2px solid #ff7b7b;outline-offset:3px}
+.nav-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.nav-toggle{display:none;font-size:12px;padding:6px 10px}
+nav a.active{background:#361010;border-left-color:var(--red);color:#fff;font-weight:600}
+.eyebrow{margin:0 0 6px;text-transform:uppercase;letter-spacing:1.4px;font-size:12px;color:#ff9a9a;font-weight:700}
+.path-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.path-card{display:block;border:1px solid #7a2727;background:linear-gradient(135deg,#2b0e0e,#180707);border-radius:12px;padding:18px;transition:transform .15s,border-color .15s}
+.path-card:hover{border-color:var(--red);transform:translateY(-2px)}
+.path-card strong{display:block;color:#fff;font-size:18px;margin-bottom:5px}
+.path-card span{display:block;color:var(--muted);font-size:14px}
+.path-card em{display:inline-block;margin-top:10px;color:#ff9f9f;font-style:normal;font-size:13px}
+.quick{margin-top:14px}
+.flow{display:block;width:100%;height:auto;margin:14px 0;border:1px solid #431616;border-radius:12px;background:#120707}
+.table-wrap{overflow-x:auto}
+.result{padding:11px 13px;border-radius:8px;border:1px solid #4a1717;background:#1b0909;margin:10px 0}
+.result.ok{border-color:#2e6b45;background:#0d2015;color:#c7f2d7}
+.result.warn{border-color:#7a591f;background:#241407;color:#f4d7ae}
+.result.error{border-color:#8c2727;background:#2a0d0d;color:#ffd0d0}
+.result ul{margin:8px 0 0;padding-left:22px}
+.validator textarea{width:100%;min-height:190px;padding:12px;border:1px solid #4b1b1b;border-radius:8px;background:#120707;color:var(--text);font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+.validator-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.validator-actions select{flex:1 1 210px}
+.build-row,.source-row{border:1px solid #4a1717;border-radius:10px;background:#170808;padding:12px;margin:0 0 12px}
+.row-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.row-head strong{color:#ffd4d4;font-size:14px}
+.remove-build,.remove-source{font-size:11px;padding:4px 8px}
+.generator.compact{grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
+.generator input[type=checkbox]{width:auto;accent-color:var(--red)}
+.mini-note{font-size:13px;color:var(--muted);margin:6px 0 0}
+#validator-output:empty{display:none}
+.search-empty{font-size:13px;color:#ffb04d;margin:0 8px 10px}.back-top{position:fixed;right:18px;bottom:18px;z-index:30;display:none;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.site-button{display:inline-block;background:linear-gradient(135deg,#b51d1d,#ff3030);color:#fff;border:1px solid #ff7b7b;border-radius:8px;padding:11px 18px;font-weight:700;font-size:14px;letter-spacing:.3px;margin:6px 0 4px}.site-button:hover{background:linear-gradient(135deg,#d32626,#ff5555);color:#fff}
+.back-top.show{display:block}
+details{border:1px solid #4a1717;border-radius:9px;background:#170808;padding:10px 12px;margin:9px 0}
+details summary{cursor:pointer;color:#ffe0e0;scroll-margin-top:100px}
+details[open] summary{color:#ff9a9a;margin-bottom:6px}
+details p{margin:6px 0 2px}
+.faq{border-left:3px solid #6b2020;padding-left:14px;margin:14px 0}
+footer{color:#866f6f;text-align:center;font-size:12px;padding:18px 0 40px}
+footer a{color:#e69a9a}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}nav{position:static;max-height:none;padding:0}.nav-head{padding:12px 14px;border-bottom:1px solid #351111}.nav-toggle{display:inline-block}#nav-body{padding:12px 14px}#guide-nav:not(.open) #nav-body{display:none}.quick,.grid3,.path-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.quick,.grid2,.grid3,.generator,.generator.compact,.path-grid{grid-template-columns:1fr}.layout{padding:14px}.section{padding:18px}.hero{padding:18px}.hero h2{font-size:25px}.header-inner{padding:13px 15px;align-items:flex-start}.brand h1{font-size:18px}.nav-head{padding:10px 0}.back-top{right:10px;bottom:10px}}
+@media print{body{background:#fff;color:#111}body:before,header,nav,.header-actions,.copy,.generator,.validator,.back-top,.nav-toggle,.skip{display:none!important}.layout{display:block;padding:0}.section,.hero{border-color:#bbb;background:#fff;color:#111;break-inside:auto}.section h2,.hero h2{color:#8b0000}.section p,.section li,.card p,.hero p,.path-card span{color:#222}.path-card{background:#fff;border-color:#bbb}pre{background:#f4f4f4;color:#111;border-color:#ccc;white-space:pre-wrap}code{background:#eee;color:#111;border-color:#ccc}details{background:#fff;border-color:#bbb;display:block}details > *{display:block!important}.result{color:#111;background:#fff}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+<header>
+<div class="header-inner">
+<div class="brand">
+<h1>IT'S POSSIBLE WIZARD</h1>
+<p>Build Builder Guide · Kodi 19-22 · Version 2026.11.11</p>
+</div>
+<div class="header-actions">
+<div class="lang-switch" role="group" aria-label="Language">
+<a href="buildbauer.html">DE</a>
+<a href="buildbauer-en.html" class="active" aria-current="page">EN</a>
+</div>
+<button id="print-button" type="button">PRINT / PDF</button>
+<a href="#checklist" role="button" style="border:1px solid #6b2020;background:#2a0d0d;padding:8px 12px;border-radius:8px;font-size:13px;color:#eee">CHECKLIST</a>
+</div>
+</div>
+</header>
+<div class="layout">
+<nav id="guide-nav" aria-label="Table of contents">
+<div class="nav-head">
+<h2>Content</h2>
+<button class="nav-toggle" id="nav-toggle" type="button" aria-controls="nav-body" aria-expanded="false">MENU</button>
+</div>
+<div id="nav-body">
+<input id="search" type="search" placeholder="Search, e.g. hosting, path, Kodi 20">
+<p id="search-empty" class="search-empty hidden" role="status">No hits. Try other terms.</p>
+<div id="nav-links">
+<a href="#start">Quick start</a>
+<a href="#basics">Glossary &amp; Getting Started</a>
+<a href="#install">Install wizard</a>
+<a href="#main">Main window</a>
+<a href="#create">Create build</a>
+<a href="#install-build">Install build</a>
+<a href="#hosting">ZIP &amp; Host List</a>
+<a href="#lists">Build Lists</a>
+<a href="#config">itspossible.json</a>
+<a href="#manage">Manage</a>
+<a href="#appearance">Presentation</a>
+<a href="#maintenance">Maintenance</a>
+<a href="#backup">Backup</a>
+<a href="#ftp">FTP server</a>
+<a href="#settings">Settings</a>
+<a href="#help">Instructions &amp; Browser</a>
+<a href="#skingenerator">Skin generator</a>
+<a href="#paths">Platform paths</a>
+<a href="#update">Update build</a>
+<a href="#compatibility">Compatibility</a>
+<a href="#troubleshooting">Troubleshooting</a>
+<a href="#checklist">Checklist</a>
+</div>
+</div>
+</nav>
+<main id="main-content" tabindex="-1">
+<div class="hero">
+<p class="eyebrow">Build Builder Guide · Kodi 19 to 22</p>
+<h2>From empty Kodi to finished build</h2>
+<p>This guide walks through installation, build creation, publishing, build lists, the central file <code>itspossible.json</code>, maintenance, FTP and troubleshooting. All examples are copy templates. The wizard remains after a build installation.</p>
+<div class="path-grid">
+<a class="path-card" href="#install-build"><strong>I just want to install a build</strong><span>Install wizard, select build, back up beforehand and check after restart.</span><em>Directly to installation →</em></a>
+<a class="path-card" href="#create"><strong>I want to build a build</strong><span>Set up test Kodi, select addons, create ZIP, test and publish.</span><em>Direct to build →</em></a>
+</div>
+<div class="quick">
+<a href="#hosting"><strong>ZIP and host list</strong><span>GitHub, web space and direct download links</span></a>
+<a href="#lists"><strong>Build and check list</strong><span>Generator and validator for TXT, JSON and XML</span></a>
+<a href="#troubleshooting"><strong>solve problem</strong><span>Black screen, addons, download and log</span></a>
+</div>
+</div>
+
+<section class="section" id="start">
+<h2>Quick start</h2>
+<ol class="steps">
+<li><strong>Install wizard.</strong> ZIP into Kodi via <em>Add-ons → Install from zip file</em> Install and start the wizard.</li>
+<li><strong>Create build.</strong> In the main window <strong>CREATE BUILD</strong> select, mark addons and addon data and let the build pack.</li>
+<li><strong>Test build.</strong> Install the generated ZIP on a test device. Only publish afterwards.</li>
+<li><strong>Publish build list.</strong> Create TXT, JSON or XML with name, version and direct ZIP address and under <strong>MANAGE → BUILD SOURCES</strong> enter.</li>
+<li><strong>Wait and update.</strong> Under <strong>MAINTENANCE</strong> Manage cache, databases and FTP; the build list remains centrally updateable.</li>
+</ol>
+<div class="callout green"><strong>Note:</strong> The ZIP is the build. The build list is just the way to get there. Both must be achievable.</div>
+</section>
+
+
+<section class="section" id="basics">
+<h2>Glossary and introduction</h2>
+<p>The terms sound more similar than they are. A <strong>Build</strong> is the actual ZIP. One <strong>Build list</strong> is just the file that tells the wizard where this ZIP is. A <strong>Repository</strong> is an addon source and not a build list.</p>
+<div class="table-wrap"><table>
+<tr><th>term</th><th>Meaning</th></tr>
+<tr><td>Build</td><td>A ZIP with <code>addons/</code>, <code>userdata/</code> and other Kodi folders. It contains the actual changes.</td></tr>
+<tr><td>Build list</td><td>TXT, JSON or XML file with name, version, <code>kodi</code> and direct ZIP address. It does not contain any build content.</td></tr>
+<tr><td>Repository</td><td>Addon source for Kodi. Used for addon installations and updates, not as a download address for a build.</td></tr>
+<tr><td>User data</td><td>The personal Kodi configuration folder at <code>special://profile</code>. Includes settings, databases, favorites and <code>addon_data</code>.</td></tr>
+<tr><td>Addon data</td><td>Settings and access data for individual addons under <code>userdata/addon_data</code>. Can contain tokens, accounts and keys.</td></tr>
+<tr><td>Skin</td><td>The Kodi interface. A skin must match the Kodi version and the included addons.</td></tr>
+<tr><td>ZIP</td><td>Packaged build. The contents must be included when packing yourself <code>addons/</code> and <code>userdata/</code> start.</td></tr>
+<tr><td>JSON/XML/TXT</td><td>Three formats for the same build list. JSON is the most convenient for multiple builds with images, TXT is the easiest.</td></tr>
+<tr><td><code>special://home</code></td><td>Kodi's data folder. The exact path depends on Windows, Android, Linux, LibreELEC, macOS or iOS.</td></tr>
+</table></div>
+<h3>Beginner's path</h3>
+<ol class="steps">
+<li><strong>Install first:</strong> Import Wizard ZIP into Kodi and under <strong>Settings → Storage location</strong> select a writable folder.</li>
+<li><strong>Then test:</strong> Install a third-party or your own build on a test device. Always back up beforehand.</li>
+<li><strong>Then build:</strong> Set up a clean test Kodi with skin and addons, start it once and under <strong>CREATE BUILD</strong> pack.</li>
+<li><strong>Finally publish:</strong> Upload ZIP and list, check both addresses without logging in and enter the source in the wizard.</li>
+</ol>
+<div class="callout green"><strong>Note:</strong> First the build, then the ZIP, then the list, then the source. If you follow this order, you will find errors more quickly.</div>
+</section>
+
+<section class="section" id="install">
+<h2>Installation</h2>
+<h3>Kodi 22 and Kodi 21</h3>
+<ol class="steps">
+<li>Download the file <code>plugin.program.itspossiblewizard.zip</code>.</li>
+<li>In Kodi <em>Add-ons → Add-on Browser → Install from Zip File</em> open.</li>
+<li>Select the ZIP and confirm the warning.</li>
+<li>Under <em>Programs → It's-Possible Wizard</em> start.</li>
+</ol>
+<p>Under <em>System → Add-ons</em>, <strong>Unknown sources</strong> must be allowed. The addon ID is <code>plugin.program.itspossiblewizard</code>.</p>
+<h3>Kodi 19: swap settings.xml</h3>
+<div class="callout"><strong>Important for Kodi 19:</strong> Kodi 19 does not read the new settings format reliably. In the addon folder <code>resources/settings19.xml</code> to <code>settings.xml</code> rename. Back up or replace the existing <code>settings.xml</code> beforehand. Then restart Kodi. From Kodi 21 onwards, the normal one remains <code>settings.xml</code> active.</div>
+<pre><button class="copy" type="button">COPY</button><code>Kodi profile/addons/plugin.program.itspossiblewizard/resources/
+settings.xml → current settings
+settings19.xml → Kodi 19 fallback
+
+Kodi 19:
+rename settings19.xml to settings.xml
+Restart Kodi</code></pre>
+<h3>After installation</h3>
+<ul>
+<li>Check the build location under <strong>Settings → Storage location</strong>.</li>
+<li>Under <strong>MANAGE</strong>, maintain repositories and build sources.</li>
+<li>The detailed instructions can be opened at any time via <strong>Settings → HELP &amp; INSTRUCTIONS → OPEN INSTRUCTIONS</strong>.</li>
+</ul>
+</section>
+
+<section class="section" id="main">
+<h2>Main window and all areas</h2>
+<div class="grid2">
+<div class="card"><h4>SELECT SOURCES</h4><p>Mark repository sources in a separate wizard window. All marked repositories are installed and activated; By default, all sources from MANAGE are active.</p></div>
+<div class="card"><h4>SELECT ADDONS</h4><p>Browse and install media addons. The wizard loads addons and required dependencies directly from the Kodi media repository. This eliminates Kodi's additional yes/no query. If a module is missing, the reason appears in the status.</p></div>
+<div class="card"><h4>BUILD INSTALL</h4><p>Choose online or local builds, read the preview, install and keep the wizard.</p></div>
+<div class="card"><h4>CREATE BUILD</h4><p>Select addons and addon data and create a ZIP and optionally a build list.</p></div>
+<div class="card"><h4>MANAGE</h4><p>Add, delete and switch between areas, sources, addons and build sources.</p></div>
+<div class="card"><h4>MAINTENANCE</h4><p>Cache, packages, thumbnails, databases, textures, log, system, backups, reboot and FTP. You can control the theme volume on the right edge of the main window; the theme starts at 50 percent.</p></div>
+<div class="card"><h4>READ README</h4><p>The short help in the addon. The complete build builder instructions are available as HTML in the browser.</p></div>
+<div class="card"><h4>QUIT</h4><p>Closes the wizard. A running FTP server remains active in service.</p></div>
+</div>
+</section>
+
+<section class="section" id="create">
+<h2>Create build</h2>
+<p>A build is a ZIP file with the addons and associated data. The wizard can create the build directly from the running Kodi installation.</p>
+<h3>Preparation</h3>
+<ul>
+<li>Set up Kodi with the desired skin and addons.</li>
+<li>Start addons once so that their settings and databases are created.</li>
+<li>Under <strong>Settings → Storage location</strong> choose a writable folder or use the automatic download folder.</li>
+<li>For reproducible builds, set a version number, e.g. b. <code>1.0.0</code>.</li>
+</ul>
+<h3>Steps in the wizard</h3>
+<ol class="steps">
+<li><strong>CREATE BUILD</strong> open.</li>
+<li>Enter name and version. The name will later also be used for the file name.</li>
+<li>Mark addons that should be included in the build. <strong>ALL VOTE</strong> and <strong>SELECT ALL</strong> help with large installations.</li>
+<li>Optionally mark addon data. This means you take settings, caches, favorites or databases of individual addons with you.</li>
+<li><strong>CREATE</strong> start. Turbo skips the final confirmation; Certainly created more carefully and with more progress reports.</li>
+<li>After packing, open the target folder. The build ZIP and optionally a TXT build list are located there.</li>
+</ol>
+<div class="callout"><strong>Turbo creation:</strong> faster, but without a final query. <strong>Secure creation:</strong> more careful, with default compression and progress per file. The settings also apply in Turbo mode and have priority there.</div>
+<h3>What belongs in the ZIP</h3>
+<pre><button class="copy" type="button">COPY</button><code>My-Build-1.0.0.zip
+├── addons/ installed add-ons and repositories
+├── userdata/ Kodi settings, add-on data, databases
+├── media/ custom media and backgrounds
+├── system/ system files, if present
+├── temp/ temporary build files, if needed
+└── ... other Kodi folders</code></pre>
+<h3>Automatically excluded</h3>
+<p>The wizard omits caches, packages, and temporary files to keep builds small:</p>
+<ul>
+<li><code>addons/packages</code></li>
+<li><code>userdata/thumbnails</code>, <code>userdata/temp</code>, <code>userdata/cache</code></li>
+<li>Wizard's own build and backup folders</li>
+<li>old Wizard installations</li>
+<li><code>__pycache__</code>, <code>.pyc</code>, <code>.pyo</code>, <code>.log</code>, <code>.old</code>, <code>.DS_Store</code>, <code>Thumbs.db</code></li>
+</ul>
+<p>databases under <code>userdata/Database</code> and platform addons are installed. The wizard itself is not overwritten when installing a build.</p>
+<h3>File name and metadata</h3>
+<p>The wizard cleans up the name: spaces become hyphens and forbidden characters are replaced. Example: <code>My build</code> + <code>1.0.0</code> becomes <code>My-Build-1.0.0.zip</code>. The build list also uses the Kodi version, icon, fanart and description.</p>
+</section>
+
+<section class="section" id="install-build">
+<h2>Install build</h2>
+<p><strong>BUILD INSTALL</strong> opens the build list. Online shows the active build sources, Local shows ZIPs in the build folder.</p>
+<h3>Online builds</h3>
+<ul>
+<li>Multiple build sources can be active at the same time. <strong>BUILD SOURCES</strong> opens the multiple selection.</li>
+<li>The number of builds and the time of the last count are displayed for each source.</li>
+<li>Size information from the list is displayed in MB; local ZIPs show their real file size.</li>
+<li>With <strong>SORT</strong> You can sort by name, size, date modified, source, Kodi version or build version, each in ascending or descending order.</li>
+<li>Builds without size, date or version are at the end of the respective criteria.</li>
+<li>Adult builds are only shown with <code>show_adult: true</code>.</li>
+</ul>
+<h3>Preview and installation</h3>
+<ol class="steps">
+<li>Mark build and check the preview with icon, fanart, version, Kodi version, source and description.</li>
+<li><strong>INSTALL</strong> choose. Turbo installed without consultation and without backup; safely installed more carefully.</li>
+<li>Optionally select a backup of the current settings. The ZIP ends up under <code>userdata/itspossible_backups/</code>.</li>
+<li>Once installed, Kodi will exit to allow addons, skin, and GUI settings to load. On Windows and Android, Kodi restarts automatically. On CoreELEC and LibreELEC, the systemd service Kodi also restarts; On other Linux systems this only works with a service or wrapper, otherwise you have to start Kodi manually.</li>
+</ol>
+<div class="callout red"><strong>Important:</strong> A build overwrites addons and user data. Make a backup beforehand. The wizard itself remains intact and is activated again.</div>
+<h3>Local builds</h3>
+<p>Place ZIPs in the build folder <strong>Settings → Storage location</strong>. The switch <strong>LOCAL</strong> shows it with file size and modification date. The ZIP must be directly selectable and contain a valid Kodi build structure.</p>
+</section>
+
+
+<section class="section" id="hosting">
+<h2>Publish ZIP and build list</h2>
+<p>Two things must be accessible to other users: the build ZIP and the build list. Both need one <strong>direct HTTPS address without login</strong>. A link to a preview or release page is not enough.</p>
+<svg class="flow" viewBox="0 0 1040 190" role="img" aria-label="Flow: create build, upload ZIP, create list, add source, user installs">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#ff8b8b"/></marker></defs>
+<rect x="16" y="45" width="170" height="78" rx="12" fill="#2a0d0d" stroke="#7a2727"/><text x="101" y="78" text-anchor="middle" fill="#fff" font-size="16">Create build</text><text x="101" y="101" text-anchor="middle" fill="#b9a5a5" font-size="12">ZIP in the wizard</text>
+<line x1="190" y1="84" x2="228" y2="84" stroke="#ff8b8b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="232" y="45" width="170" height="78" rx="12" fill="#2a0d0d" stroke="#7a2727"/><text x="317" y="78" text-anchor="middle" fill="#fff" font-size="16">Upload ZIP</text><text x="317" y="101" text-anchor="middle" fill="#b9a5a5" font-size="12">Releases or web space</text>
+<line x1="406" y1="84" x2="444" y2="84" stroke="#ff8b8b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="448" y="45" width="170" height="78" rx="12" fill="#2a0d0d" stroke="#7a2727"/><text x="533" y="78" text-anchor="middle" fill="#fff" font-size="16">Create a list</text><text x="533" y="101" text-anchor="middle" fill="#b9a5a5" font-size="12">TXT, JSON or XML</text>
+<line x1="622" y1="84" x2="660" y2="84" stroke="#ff8b8b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="664" y="45" width="170" height="78" rx="12" fill="#2a0d0d" stroke="#7a2727"/><text x="749" y="78" text-anchor="middle" fill="#fff" font-size="16">Enter source</text><text x="749" y="101" text-anchor="middle" fill="#b9a5a5" font-size="12">in the Wizard</text>
+<line x1="838" y1="84" x2="876" y2="84" stroke="#ff8b8b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="880" y="45" width="146" height="78" rx="12" fill="#2a0d0d" stroke="#7a2727"/><text x="953" y="78" text-anchor="middle" fill="#fff" font-size="16">User installed</text><text x="953" y="101" text-anchor="middle" fill="#b9a5a5" font-size="12">Build from list</text>
+</svg>
+<h3>GitHub</h3>
+<ul>
+<li><strong>Releases:</strong> Best for large ZIPs. Upload file as a release asset and use the direct asset address. It remains stable if no release is deleted.</li>
+<li><strong>Raw:</strong> <code>raw.githubusercontent.com</code> is suitable for small TXT, JSON or XML lists. The address must point to the file itself, not the GitHub preview.</li>
+<li><strong>GitHub Pages:</strong> Can deliver ZIP and list under your own domain. Pay attention to file size and repository limits; Pages is not just any large file store.</li>
+<li><strong>Private:</strong> A private repository is not a public download. The file must be accessible without a GitHub login.</li>
+</ul>
+<h3>Own web space</h3>
+<ul>
+<li>ZIP and upload list to a public folder via FTP/SFTP.</li>
+<li>Use HTTPS. <code>http://</code> can be blocked by Kodi, Android or networks.</li>
+<li>Use direct file addresses, no gallery, no download counter and no advertising intermediate page.</li>
+<li>After uploading, open the address in the private browser window: The ZIP or the file content must appear immediately.</li>
+</ul>
+<h3>Dropbox, Google Drive and similar services</h3>
+<div class="table-wrap"><table>
+<tr><th>service</th><th>Important</th></tr>
+<tr><td>Dropbox</td><td>Sharing links often end with <code>?dl=0</code>. For direct download <code>?dl=1</code> use. The link must deliver the file directly.</td></tr>
+<tr><td>Google Drive</td><td>Normal sharing links open a confirmation or preview page. For builds, a direct file hosting service or your own web space is more reliable.</td></tr>
+<tr><td>OneDrive</td><td>Sharing links can provide an intermediate page. Use direct download link and check in private window.</td></tr>
+<tr><td>Discord, forums, messengers</td><td>Attachments are not stable download addresses. They can expire, require login or be compressed.</td></tr>
+</table></div>
+<h3>Typical pitfalls</h3>
+<div class="table-wrap"><table>
+<tr><th>problem</th><th>Exam</th></tr>
+<tr><td>Spaces in the address</td><td>Space as <code>%20</code> write or use file names without spaces.</td></tr>
+<tr><td><code>http</code> instead <code>https</code></td><td>Switch to HTTPS. Some Kodi and Android versions block unencrypted downloads.</td></tr>
+<tr><td>Redirect or login</td><td>Open in private window. If there is a registration, a preview or a confirmation page, the link is not direct.</td></tr>
+<tr><td>Wrong file</td><td>The ZIP address must end in the ZIP, not an HTML page. For query parameters, the path counts first <code>?</code>.</td></tr>
+<tr><td>Large file</td><td>Check hosting limit, time limit and disk space. Releases or webspace are better for large builds than chat attachments.</td></tr>
+<tr><td>Old list</td><td>After the exchange, reload the list in the browser and update the build source in the wizard.</td></tr>
+</table></div>
+<div class="callout red"><strong>Add-on data is not harmless:</strong> <code>userdata/addon_data</code> may contain logins, API keys, Debrid and Trakt tokens, cookies and personal settings. A published build ZIP is public even if the link is not promoted. Before packing, remove accounts and tokens and only include addons that are permitted to be distributed.</div>
+</section>
+
+<section class="section" id="lists">
+<h2>Build lists: TXT, JSON and XML</h2>
+<p>A build list contains one or more builds. <code>url</code> is mandatory and must point directly to a ZIP file. Relative addresses resolve against the list address when the list is loaded from a URL.</p>
+<div class="table-wrap"><table>
+<tr><th>format</th><th>Best for</th><th>border</th></tr>
+<tr><td>TXT</td><td>Beginners, one or a few builds, quick maintenance using a text editor.</td><td>No images and no expanded fields in the simple line.</td></tr>
+<tr><td>TXT with attributes</td><td>Existing simple tools that <code>name="..."</code> expect.</td><td>More error-prone with quotation marks and special characters.</td></tr>
+<tr><td>JSON</td><td>Multiple builds, icon, fanart, adult flag and automatic generator output.</td><td>Syntax must be exactly correct; a missing comma breaks the entire file.</td></tr>
+<tr><td>XML</td><td>Existing feeds or systems that already use XML.</td><td>More paperwork; Special characters must be escaped.</td></tr>
+</table></div>
+<h3>TXT: name, version, URL</h3>
+<pre><button class="copy" type="button">COPY</button><code>My Build|1.0|https://example.com/builds/my-build.zip
+Second Build|2.0|https://example.com/builds/second-build.zip</code></pre>
+<p>A <code>;</code> also works instead of <code>|</code>. Two parts mean <code>Name|URL</code>. A single URL per line is also allowed.</p>
+<pre><button class="copy" type="button">COPY</button><code>My Build|https://example.com/builds/my-build.zip
+https://example.com/builds/second-build.zip</code></pre>
+<h3>TXT: Attribute format</h3>
+<pre><button class="copy" type="button">COPY</button><code>name="My Build"
+version="1.0"
+url="https://example.com/builds/my-build.zip"
+kodi="22"
+icon="https://example.com/builds/icon.png"
+fanart="https://example.com/builds/fanart.jpg"
+adult="No"
+description="My Kodi 22 build"
+
+name="Second Build"
+version="2.0"
+url="https://example.com/builds/second-build.zip"</code></pre>
+<h3>JSON: Standard with builds</h3>
+<pre><button class="copy" type="button">COPY</button><code>{
+  "builds": [
+    {
+      "name": "My Build",
+      "version": "1.0",
+      "kodi": "22",
+      "url": "https://example.com/builds/my-build.zip",
+      "icon": "https://example.com/builds/icon.png",
+      "fanart": "https://example.com/builds/fanart.jpg",
+      "description": "My Kodi 22 build",
+      "adult": false
+    }
+  ]
+}</code></pre>
+<p>Instead of <code>builds</code>, <code>items</code> is also read. A direct JSON list <code>[ ... ]</code> is also valid.</p>
+<pre><button class="copy" type="button">COPY</button><code>[
+  {
+    "name": "My Build",
+    "version": "1.0",
+    "url": "https://example.com/builds/my-build.zip"
+  }
+]</code></pre>
+<h3>XML: build or item</h3>
+<pre><button class="copy" type="button">COPY</button><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;builds&gt;
+  &lt;build
+    name="My Build"
+    version="1.0"
+    kodi="22"
+    url="https://example.com/builds/my-build.zip"
+    icon="https://example.com/builds/icon.png"
+    fanart="https://example.com/builds/fanart.jpg"
+    adult="No"
+    description="My Kodi 22 build" /&gt;
+&lt;/builds&gt;</code></pre>
+<p><code>&lt;item&gt;</code> instead <code>&lt;build&gt;</code> also works. The fields can also be used as child elements.</p>
+<pre><button class="copy" type="button">COPY</button><code>&lt;builds&gt;
+  &lt;item&gt;
+    &lt;name&gt;My build&lt;/name&gt;
+    &lt;version&gt;1.0&lt;/version&gt;
+    &lt;url&gt;https://example.com/builds/my-build.zip&lt;/url&gt;
+  &lt;/item&gt;
+&lt;/builds&gt;</code></pre>
+<h3>Generate build list in the browser</h3>
+<p>Multiple builds, icons, fanart and adult flags are included directly in the output. The Icon, Fanart and Adult fields apply to all entries.</p>
+<div class="generator">
+<div class="wide"><label for="gen-format">format</label><select id="gen-format"><option value="txt">TXT: Name|Version|URL</option><option value="attribute">TXT: Attribute format</option><option value="json">JSON</option><option value="xml">XML</option></select></div>
+<div class="wide" id="build-rows"></div>
+<div class="wide"><button id="gen-add" type="button">ADD MORE BUILD</button></div>
+<div><label for="gen-icon">Icon URL, optional</label><input id="gen-icon" placeholder="https://example.com/icon.png"></div>
+<div><label for="gen-fanart">Fanart URL, optional</label><input id="gen-fanart" placeholder="https://example.com/fanart.jpg"></div>
+<div class="wide"><label><input id="gen-adult" type="checkbox"> Adult build, visible only with <code>show_adult: true</code></label></div>
+<div class="wide"><label for="gen-output">Output</label><textarea id="gen-output" readonly></textarea></div>
+<div class="wide"><button id="gen-copy" type="button">COPY OUTPUT</button></div>
+</div>
+<h3>build_sources for itspossible.json</h3>
+<p>This block belongs in <code>userdata/addon_data/plugin.program.itspossiblewizard/itspossible.json</code>. Each source needs a unique ID, a name and the direct address of the build list. The active IDs are stored separately.</p>
+<div class="generator">
+<div class="wide" id="source-rows"></div>
+<div class="wide"><button id="source-add" type="button">ADD MORE SOURCE</button></div>
+<div class="wide"><label for="source-output">Output</label><textarea id="source-output" readonly></textarea></div>
+<div class="wide"><button id="source-copy" type="button">COPY OUTPUT</button></div>
+</div>
+<h3>Check build list</h3>
+<p>The validator checks syntax, missing <code>url</code>, missing version information, the ZIP ending, unencrypted addresses and typical sharing links. It doesn't replace a real test on a Kodi device, but it does find the most common errors before uploading.</p>
+<div class="validator">
+<label for="validator-input">Insert list</label>
+<textarea id="validator-input" spellcheck="false">My Build|1.0|https://example.com/builds/my-build.zip
+Second Build|2.0|https://example.com/builds/second-build.zip</textarea>
+<div class="validator-actions">
+<select id="validator-format" aria-label="Build list format"><option value="auto">Detect format automatically</option><option value="txt">TXT</option><option value="json">JSON</option><option value="xml">XML</option></select>
+<button id="validate-button" type="button">CHECK LIST</button>
+</div>
+<div id="validator-output" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="section" id="config">
+<h2>itspossible.json</h2>
+<p>The central configuration is below <code>userdata/addon_data/plugin.program.itspossiblewizard/itspossible.json</code>. Every change is saved there and also in the included one <code>resources/itspossible.json</code> mirrored. If the userdata file exists, it is preferred at startup; the addon file only serves as a default and fallback. Restart the wizard after manual changes.</p>
+<h3>Complete example</h3>
+<pre><button class="copy" type="button">COPY</button><code>{
+  "name": "It's-Possible Wizard",
+  "sources": [
+    {
+      "id": "repository.kodi.media",
+      "name": "Kodi Media Repository",
+      "zip": "https://example.com/repository.kodi.media-1.0.0.zip",
+      "repo": "https://example.com/index.html"
+    }
+  ],
+  "addons": [
+    {
+      "id": "plugin.video.youtube",
+      "name": "YouTube",
+      "version": "7.0.0",
+      "summary": "YouTube in Kodi",
+      "description": "Example addon",
+      "icon": "https://example.com/icon.png",
+      "fanart": "https://example.com/fanart.jpg",
+      "zip": "https://example.com/plugin.video.youtube-7.0.0.zip",
+      "source": "Kodi Media Repository"
+    }
+  ],
+  "build_sources": [
+    {
+      "id": "my-builds",
+      "name": "My Builds",
+      "url": "https://example.com/builds.json"
+    }
+  ],
+  "active_build_source": "my-builds",
+  "active_build_sources": ["my-builds"],
+  "show_adult": false,
+  "autostart": true,
+  "maintenance_autostart": ["cache", "packages"],
+  "installed_build": {
+    "name": "My Build",
+    "version": "1.0.0",
+    "url": "https://example.com/builds/my-build.zip",
+    "kodi": "22"
+  },
+  "last_build_url": "https://example.com/builds/my-build.zip",
+  "build_sort": "date",
+  "build_sort_desc": true
+}</code></pre>
+<h3>Fields</h3>
+<table>
+<tr><th>field</th><th>Meaning</th></tr>
+<tr><td><code>name</code></td><td>Display name of the configuration.</td></tr>
+<tr><td><code>sources.sources</code></td><td>Repository sources with <code>id</code>, <code>name</code>, <code>zip</code> and optional <code>repo</code>.</td></tr>
+<tr><td><code>addons</code></td><td>Addon entries with <code>id</code> and optional <code>name</code>, <code>version</code>, <code>summary</code>, <code>description</code>, <code>icon</code>, <code>fanart</code>, <code>zip</code>, <code>source</code>.</td></tr>
+<tr><td><code>build_sources</code></td><td>Build lists with <code>id</code>, <code>name</code> and <code>url</code>. The URL points to TXT, JSON or XML.</td></tr>
+<tr><td><code>active_build_source</code></td><td>Older single source. Will continue to be written for compatibility reasons.</td></tr>
+<tr><td><code>active_build_sources</code></td><td>List of active build source IDs. Several possible at the same time. Empty means no online source.</td></tr>
+<tr><td><code>show_adult</code></td><td><code>true</code> displays adult builds.</td></tr>
+<tr><td><code>autostart</code></td><td><code>true</code> starts the wizard when starting Kodi if no build is installed.</td></tr>
+<tr><td><code>maintenance_autostart</code></td><td> Tasks the service performs at startup: <code>cache</code>, <code>packages.packages</code>, <code>thumbnails</code>, <code>database</code>, <code>textures</code>.</td></tr>
+<tr><td><code>installed_build</code></td><td>Filled automatically after a build installation. Can be an object or <code>null</code> be.</td></tr>
+<tr><td><code>last_build_url</code></td><td>Last ZIP address entered; Prefills the ZIP field and is also saved as an addon setting.</td></tr>
+<tr><td><code>build_sort</code></td><td>Sorting criterion: <code>name</code>, <code>size</code>, <code>date</code>, <code>source</code>, <code>kodi</code> or <code>version</code>.</td></tr>
+<tr><td><code>build_sort_desc</code></td><td><code>true</code> sorted descending, <code>false</code> ascending.</td></tr>
+</table>
+<div class="callout"><strong>Only these fields remain:</strong> The wizard removes unknown keys when saving. Your own additional fields are not included <code>itspossible.json</code>.</div>
+<h3>Sources and addons</h3>
+<p><code>sources.sources</code> are repositories, not build lists. <code>build_sources</code> are lists of builds. <code>addons</code> are individual addon entries that the wizard can install. An addon ID without a ZIP will be resolved via Kodi's repository installer.</p>
+<h3>Sample file</h3>
+<p><code>resources/pattern.json</code> contains a complete example configuration with all list formats. It will not load automatically. To try it out, copy and save as <code>itspossible.json</code> Save in the Userdata folder.</p>
+</section>
+
+<section class="section" id="manage">
+<h2>Manage</h2>
+<ul>
+<li><strong>CHANGE AREA</strong> switches between sources, addons and build sources.</li>
+<li><strong>ADD</strong> opens a form for name, ID and address.</li>
+<li>The ZIP address is mandatory for repository sources. The repository address is optional.</li>
+<li>For addons, the ZIP address is optional; without ZIP, the addon ID is installed via a set up repository.</li>
+<li>For build sources, the list address is mandatory.</li>
+<li><strong>DELETE</strong> removes the marked entry after confirmation.</li>
+<li><strong>CUSTOMIZE</strong> opens the display management for titles, colors and positions.</li>
+</ul>
+<p>Duplicate IDs will be rejected. Changes will take effect immediately <code>itspossible.json</code> stored in the Userdata folder; the Userdata folder must be writable.</p>
+</section>
+
+<section class="section" id="appearance">
+<h2>Adjust display</h2>
+<p>About <strong>MANAGE → CUSTOMIZE</strong> A separate wizard window opens. There the common title, its position and font as well as the colors of the wizard interface are changed. The settings apply to all wizard windows, not to the rest of the Kodi skin or third-party addons.</p>
+<h3>Here's how to open and save the customization</h3>
+<ol class="steps">
+<li><strong>MAIN WINDOW → MANAGE</strong> open.</li>
+<li>In the bottom button bar <strong>CUSTOMIZE</strong> choose. The new button is between <strong>CHANGE AREA</strong> and <strong>BACK</strong>.</li>
+<li>Click OK on the desired line in the left area. The on-screen keyboard appears for text fields and number entry for number fields.</li>
+<li>The preview on the right shows the current title and the powered-by text. The full color effect on all windows appears after saving and reopening.</li>
+<li><strong>SAVE</strong> choose. The values are below <code>appearance</code> in <code>userdata/addon_data/plugin.program.itspossiblewizard/itspossible.json</code> written; all other settings remain intact.</li>
+<li>Close and reopen the wizard. If colors or font sizes are not updated in windows that are already open, also perform a skin reload or restart Kodi.</li>
+</ol>
+<div class="callout"><strong>Important:</strong> <strong>BACK</strong> closes the window without saving. There is no dedicated “Reset” button; To reset, enter the default values or the block <code>appearance</code> out <code>itspossible.json</code> remove. Missing values ​​automatically use the default values.</div>
+<h3>What the title changes</h3>
+<ul>
+<li>The title is common for the main page and all subwindows. The previous headings like <code>IT'S POSSIBLE MANAGEMENT</code> are hidden.</li>
+<li>The respective area name remains in the subline under the title, for example “Add or delete entries”.</li>
+<li>Content, lists, buttons and subtitles are not moved or changed by the title change.</li>
+<li>Default: text <code>IT'S POSSIBLE WIZARD</code>, font <code>font52</code>, position <code>x=520</code> and <code>y=58</code>, width <code>1080</code>, height <code>100</code>, alignment <code>center</code>.</li>
+<li>On the main page, the powered-by line replaces the previous footer at the bottom left. The existing footer remains in the subwindows.</li>
+<li>The powered-by line is fixed: <code>powered by IT('s) POSSIBLE WIZARD</code>. It contains two spaces after <code>by</code>, cannot be changed via the Customize window and will not be overwritten by an old JSON value.</li>
+</ul>
+<h3>The buttons in the CUSTOMIZE window</h3>
+<table>
+<tr><th>button</th><th>Accurate effect</th></tr>
+<tr><td>CHANGE TITLE</td><td>Opens the text input for the shared title. Empty entries are ignored; the previous title then remains.</td></tr>
+<tr><td>FONT SIZE</td><td>Switch through in order <code>font45</code>, <code>font52</code>, <code>font60</code>, <code>font32</code> and <code>font22</code>. Only existing Kodi fonts are possible, no free point size. If the font is very large, manually increase the title height in case the text is cut off.</td></tr>
+<tr><td>TITLE COLOR</td><td>Toggles through the color palette, changing only the color of the shared title. The accent color of the buttons remains unaffected.</td></tr>
+<tr><td>ALIGNMENT</td><td>Switches between <strong>LEFT</strong>, <strong>CENTER</strong> and <strong>RIGHT</strong>. The alignment refers to the set title width, not to the entire screen.</td></tr>
+<tr><td>POSITION X</td><td>Number entry from 0 to 1920. Determines the left edge of the title area in the 1920×1080 grid.</td></tr>
+<tr><td>POSITION Y</td><td>Number entry from 0 to 1080. Determines the upper edge of the title area.</td></tr>
+<tr><td>TITLE WIDTH</td><td>Number entry from 120 to 1920. Limits the area in which the title is aligned. If the width is too small, the text will be cut off.</td></tr>
+<tr><td>BACKGROUND COLOR</td><td>Colors all occurrences of the background PNG in the wizard windows. The color palette switches with each click.</td></tr>
+<tr><td>PANEL COLOR</td><td>Colors all occurrences of the two panel PNGs, i.e. the large areas behind lists, texts and previews.</td></tr>
+<tr><td>ACCENT COLOR</td><td>Colors buttons, focus areas, list selection, progress bars, sliders and accent texts. When changing <code>accent_soft</code> set to the same value; for a different light tone <code>accent_soft</code> change manually in the JSON file.</td></tr>
+<tr><td>TEXT COLOR</td><td>Colors normal labels, lists and body text. The muted color for subtitles and notes remains separate as <code>muted</code> received and is only changed manually.</td></tr>
+<tr><td>SAVE</td><td>Checks the values and writes them in <code>userdata/addon_data/plugin.program.itspossiblewizard/itspossible.json</code>. A message will then appear asking you to reopen the wizard.</td></tr>
+<tr><td>BACK</td><td>Closes the Customize window without saving. Values ​​that have already been changed but not saved will be lost.</td></tr>
+<tr><td>SETTINGS</td><td>Opens the normal Kodi addon settings. Is not part of the display and does not change any appearance values.</td></tr>
+</table>
+<h3>Color palette and color effect</h3>
+<p>Each color line cycles through the same palette with each click: <strong>RED, ORANGE, YELLOW, GREEN, TURQUOISE, BLUE, VIOLET, PINK, WHITE, GRAY, BLACK</strong>. For exact colors or nuances, use JSON values.</p>
+<table>
+<tr><th>JSON key</th><th>Default</th><th>Where he works</th><th>Can be changed in the window</th></tr>
+<tr><td><code>title_color</code></td><td><code>FFFF2B2B</code></td><td>Just the common title.</td><td>yes, TITLE COLOR</td></tr>
+<tr><td><code>accent</code></td><td><code>FFFF0000</code></td><td>Buttons, focus, list selection, progress, sliders and accent texts.</td><td>yes, ACCENT COLOR</td></tr>
+<tr><td><code>accent_soft</code></td><td><code>FFFF5555</code></td><td>Bright accent texts and secondary focus details.</td><td>no, is equated with ACCENT COLOR; possible manually</td></tr>
+<tr><td><code>text</code></td><td><code>FFE0E0E0</code></td><td>Normal labels, lists and continuous text.</td><td>yes, TEXT COLOR</td></tr>
+<tr><td><code>muted</code></td><td><code>FF9A9A9A</code></td><td>Subtitles, notes, old footer lines.</td><td>no, only manually</td></tr>
+<tr><td><code>background</code></td><td><code>FFFF0000</code></td><td>Background PNG of all Wizard windows.</td><td>yes, BACKGROUND COLOR</td></tr>
+<tr><td><code>panel</code></td><td><code>FFFF0000</code></td><td>Panel PNGs behind lists, texts and previews.</td><td>yes, PANEL COLOR</td></tr>
+<tr><td><code>powered_color</code></td><td><code>FF7A7A7A</code></td><td>Just the powered-by line on the main page.</td><td>no, only manually</td></tr>
+</table>
+<h3>What happens to the existing PNGs</h3>
+<p>Wizard's own PNGs were converted into grayscale masks for coloring. This allows the same file to be used for any color chosen. Shape, transparency and brightness gradient are retained; Kodi overcolors the grayscale when viewing <code>color diffuse</code> a.</p>
+<ul>
+<li>Affected are the background, panels, large and small buttons, focus areas, list selection, progress bars and sliders.</li>
+<li>Are not affected <code>icon.png</code> and <code>fanart.jpg</code> of the addon as well as graphics of other addons or the Kodi skin.</li>
+<li>The colors are not burned into the PNG files. A change therefore only takes effect after saving and reopening or after a skin reload.</li>
+<li>Very dark colors remain dark on dark panels. For bold panels, choose a light color such as WHITE, YELLOW or TURQUOISE.</li>
+</ul>
+<h3>Save, default values and manual JSON values</h3>
+<p><strong>SAVE</strong> only supplements or replaces the block <code>appearance</code>. Sources, addons, build sources, autostart and all other settings remain unchanged. The file is below <code>userdata/addon_data/plugin.program.itspossiblewizard/itspossible.json</code> in the Userdata folder.</p>
+<p>Missing keys use the default values. Invalid colors, unknown fonts, or invalid alignments are replaced with the default values. Numbers are limited to the following areas: <code>title_x</code> 0–1920, <code>title_y</code> 0–1080, <code>title_width</code> 120–1920, <code>title_height</code> 30–240, <code>powered_x</code> 0–1920 and <code>powered_y</code> 0–1080.</p>
+<pre><code>"appearance": {
+  "title": "IT'S-POSSIBLE WIZARD",
+  "title_font": "font52",
+  "title_color": "FFFF2B2B",
+  "title_x": 520,
+  "title_y": 58,
+  "title_width": 1080,
+  "title_height": 100,
+  "title_align": "center",
+  "powered_font": "font12",
+  "powered_color": "FF7A7A7A",
+  "powered_x": 120,
+  "powered_y": 928,
+  "accent": "FFFF0000",
+  "accent_soft": "FFFF5555",
+  "text": "FFE0E0E0",
+  "muted": "FF9A9A9A",
+  "background": "FFFF0000",
+  "panel": "FFFF0000"
+}</code></pre>
+<p>Allowed values for <code>title_font</code>: <code>font45</code>, <code>font52</code>, <code>font60</code>, <code>font32</code>, <code>font22</code>. Allowed values for <code>title_align</code>: <code>left</code>, <code>center</code>, <code>right</code>. <code>powered_font</code> uses the same font names; Standard is <code>font12</code>. <code>title_height</code> can only be set manually and helps to accommodate very large fonts without being cut off. <code>powered_x</code>, <code>powered_y</code>, <code>powered_font</code> and <code>powered_color</code> are not offered in the Customize window. The text of the powered-by line is fixed and cannot be changed; an old key <code>powered_text</code> is ignored.</p>
+<h3>Limits and typical corrections</h3>
+<ul>
+<li><strong>Title truncated:</strong> <code>title_width</code> increase, choose smaller font or <code>title_x</code> put to the left.</li>
+<li><strong>Title overlaps buttons:</strong> <code>title_y</code> shrink or <code>title_x</code>/<code>title_width</code> adjust. The title is in the same place on all windows.</li>
+<li><strong>Color looks too dark:</strong> Choose a lighter color for panels and background; The PNGs contain dark areas that remain dark even after being colored.</li>
+<li><strong>Font missing:</strong> Only the five Kodi fonts mentioned are offered. If a font is missing from the active skin, Kodi uses a replacement font; then choose one of the available sizes.</li>
+<li><strong>Change not visible:</strong> Close the wizard and reopen it. If the windows are running, also reload the skin or restart Kodi.</li>
+</ul>
+<div class="callout"><strong>Note:</strong> The customization is not a complete skin editor. It only changes the windows of this wizard. A separate Kodi skin, other addons and system dialogs remain unchanged.</div>
+</section>
+
+<section class="section" id="maintenance">
+<h2>Maintenance</h2>
+<p>The maintenance window has two columns with twelve actions. The first five can be marked for background startup. Below are the actions for FTP, advanced settings, autostart and the background task selection mode.</p>
+<table>
+<tr><th>Action</th><th>Effect</th></tr>
+<tr><td>CLEAR CACHE</td><td>Empties the temporary Kodi folder; Log files are retained.</td></tr>
+<tr><td>DELETE PACKAGES</td><td>Removes downloaded addon zips from the packages folder.</td></tr>
+<tr><td>DELETE THUMBNAILS</td><td>Removes cached thumbnails.</td></tr>
+<tr><td>CLEAN DATABASE</td><td>Cleans video and music database via Kodi.</td></tr>
+<tr><td>TEXTURE DATABASE</td><td>Deletes thumbnails and the texture database; Then restart Kodi.</td></tr>
+<tr><td>ACTIVATE ADDONS</td><td>Enables all installed, disabled addons via JSON-RPC.</td></tr>
+<tr><td>VIEW LOG</td><td>Shows the last 150,000 characters of the <code>kodi.log</code>.</td></tr>
+<tr><td>SYSTEM &amp; NETWORK</td><td>Kodi, device, CPU, RAM, storage, IP, MAC, network, runtime, build and recent Python errors.</td></tr>
+<tr><td>SELECT BACKUP</td><td>Backs up GUI, addon data, skin, favorites, sources, keymaps, playlists, profiles and databases <code>userdata/itspossible_backups/</code>.</td></tr>
+<tr><td>RESTORE</td><td>Restores a save; Then restart Kodi.</td></tr>
+<tr><td>RESTART KODI</td><td>Restart Kodi. On Windows and Android, Kodi will exit and restart automatically; on CoreELEC and LibreELEC the systemd service handles the restart.</td></tr>
+<tr><td>ADVANCED SETTINGS</td><td>Status of the <code>advancedsettings.xml</code>, backup, cleaning old tags and cache management. Cache values ​​only under Kodi 19/20; From Kodi 21 onwards there is a reference to the Kodi settings.</td></tr>
+<tr><td>BACK</td><td>Closes the maintenance window.</td></tr>
+</table>
+<h3 id="backup">Create backup</h3>
+<ol class="steps">
+<li><strong>MAINTENANCE → SELECT BACKUP</strong> open.</li>
+<li>Click on the desired categories in the list. One click sets or removes the box. <strong>SELECT ALL</strong> marks everything; a second click cancels the selection again.</li>
+<li>With <strong>CREATE BACKUP</strong> start. The progress and the current file are displayed in the window.</li>
+<li>After completion, the ZIP is under <code>userdata/itspossible_backups/</code>, for example <code>itspossible-settings-20261111-143000.zip</code>.</li>
+<li>To restore <strong>MAINTENANCE → RESTORE</strong> Select, mark the ZIP and then restart Kodi.</li>
+</ol>
+<p>By default are <strong>GUI SETTINGS</strong> and <strong>ADDON DATA</strong> marked. Other categories include skin settings, favorites, file sources, advanced settings, keymaps, playlists, profiles and databases. Databases can become very large; It's best to close Kodi first.</p>
+<div class="callout"><strong>Important:</strong> The backup contains settings and addon data, but no installed addons or build ZIPs. For a complete move, also keep the build ZIP and the build list. Always create a backup first before a build update.</div>
+<h3>Background tasks</h3>
+<p><strong>SELECT BACKGROUND TASKS</strong> opens selection mode. Clicking on cache, packages, thumbnails, database or textures sets or removes the checkbox. The selection is saved and executed by the service when Kodi starts, regardless of the wizard autostart. The actions are logged in the Kodi log.</p>
+<h3>Autostart</h3>
+<p><strong>AUTOSTART WHEN KODI STARTS</strong> switches the wizard autostart. A build that has already been installed still prevents the wizard from starting automatically. This also applies if in the addon settings below <strong>Build installation</strong> the option <strong>Build installed manually</strong> is active. After a successful build installation, this option will be turned off automatically.</p>
+<h3>FTP and instructions</h3>
+<p><strong>OPEN FTP SERVER</strong> starts the FTP administration. The detailed HTML instructions are above <strong>Settings → HELP &amp; INSTRUCTIONS</strong> opened in the browser.</p>
+<h3>Advanced settings and cache</h3>
+<p><strong>ADVANCED SETTINGS</strong> opens its own wizard window. On the left is the status: whether the <code>advancedsettings.xml</code> It is available and readable whether a cache block exists and which obsolete tags were detected. On the right are only the actions that match this file and Kodi version. Before making any changes, the wizard creates a backup <code>userdata/itspossible_backups/</code> on.</p>
+<p>Under Kodi 19 and 20 you can set 128, 256 or 512 MB cache or remove the cache block again. The current tags are used <code>buffermode</code>, <code>memory size</code> and <code>readfactor</code> under <code>&lt;cache&gt;</code> written. Kodi 21 and 22 ignore these tags; the cache will be there <strong>Settings → Services → Caching</strong> changed. The file is only read when Kodi starts, so a restart is necessary afterwards.</p>
+<p>Outdated network and video tags will only be removed after confirmation. Other settings and a valid cache block on Kodi 19/20 are retained. A backup is restored in its own selection window; the file can also be deleted completely.</p>
+<p>The function only uses its own wizard windows, no Kodi pop-ups. Statuses and actions are accessed with the control pad, selected with OK and canceled with Back. No on-screen keyboard is needed. All writing actions ask beforehand.</p>
+</section>
+
+<section class="section" id="ftp">
+<h2>FTP server</h2>
+<p>The FTP server runs in the Wizard service. It remains active when the FTP window is closed and ends with Kodi.</p>
+<h3>Start server</h3>
+<ol class="steps">
+<li><strong>MAINTENANCE → OPEN FTP SERVER</strong> choose.</li>
+<li>Check address, folder and registration.</li>
+<li><strong>START FTP SERVER</strong> choose. The status changes to <strong>RUNNING</strong>.</li>
+<li>In the FTP client <code>ftp://IP:PORT</code> Enter and connect with username/password or anonymously.</li>
+<li>To finish <strong>STOP FTP SERVER</strong> choose.</li>
+</ol>
+<h3>Settings</h3>
+<table>
+<tr><th>Setting</th><th>Meaning</th></tr>
+<tr><td>Start FTP server when starting Kodi</td><td>Automatic start with Kodi. Off by default.</td></tr>
+<tr><td>Only available locally</td><td>Ties on <code>127.0.0.1</code>; other devices cannot access.</td></tr>
+<tr><td>FTP port</td><td>Default <code>2121</code>. Will be upon occupancy <code>2100</code>, <code>21212</code>, <code>21000</code> and <code>21210</code> tried.</td></tr>
+<tr><td>Allow anonymous access</td><td>Login without username and password. Off by default.</td></tr>
+<tr><td>Username/Password</td><td>Access data if anonymous access is switched off. Default <code>kodi</code> / <code>kodi</code>.</td></tr>
+<tr><td>FTP folder</td><td>Shared folder, default <code>special://home</code>. Changes after server restart.</td></tr>
+</table>
+<div class="callout"><strong>Security:</strong> Anonymous access and autostart are off by default. Only use on trustworthy networks and set your own password. The user has write access if the folder is writable; <code>/sdcard</code> is only released as read.</div>
+<h3>Examples of clients</h3>
+<ul>
+<li><strong>Windows:</strong> FileZilla, WinSCP or Windows Explorer <code>ftp://IP:PORT</code>.</li>
+<li><strong>Android:</strong> FTP client like MiXplorer, Solid Explorer or FileZilla.</li>
+<li><strong>Linux/macOS:</strong> FileZilla, Cyberduck or <code>ftp</code> in the terminal.</li>
+</ul>
+<p>For uploads to the build folder, select the appropriate FTP folder. After uploading in the wizard <strong>UPDATE</strong> or reopen the local build list.</p>
+</section>
+
+<section class="section" id="settings">
+<h2>Settings</h2>
+<table>
+<tr><th>area</th><th>Function</th></tr>
+<tr><td>Location</td><td>Destination folder for created builds. Empty means automatic download folder.</td></tr>
+<tr><td>Build installation</td><td>Turbo installation, safe installation and <strong>Build installed manually</strong>. If the switch is active, the wizard does not start automatically when you start Kodi and does not ask for a build installation. After a successful build installation, it will be turned off automatically.</td></tr>
+<tr><td>Build creation</td><td>Turbo build and secure build.</td></tr>
+<tr><td>FTP server</td><td>Startup, local, port, login, shared folder.</td></tr>
+<tr><td>Help &amp; Guidance</td><td>Open HTML instructions and select browser.</td></tr>
+</table>
+<div class="callout"><strong>Kodi 19:</strong> If the Help or FTP tab is missing, <code>resources/settings19.xml</code> to <code>settings.xml</code> rename and restart Kodi.</div>
+</section>
+
+<section class="section" id="help">
+<h2>Instructions and browser</h2>
+<p>The HTML instructions are opened in the wizard via a small local server. The server just stops <code>127.0.0.1</code>, uses a random port and a protection token. It is not accessible on the network and stops after 30 minutes or when Kodi is closed.</p>
+<h3>Choose browser</h3>
+<ul>
+<li><strong>Automatic:</strong> System default browser.</li>
+<li><strong>Chrome, Firefox, Edge, Safari, Samsung Internet:</strong> preferred browser.</li>
+<li><strong>Own browser command:</strong> Path or command, e.g. b. <code>/usr/bin/firefox</code> or <code>flatpak run org.mozilla.firefox</code>.</li>
+</ul>
+<p>Android browsers are addressed via the installed packages. If the selected browser is not available, the wizard will try the default browser. On desktop systems, the recognized browser path or <code>xdg-open</code> or <code>open</code> used.</p>
+<h3>Open instructions</h3>
+<p><strong>Settings → HELP &amp; INSTRUCTIONS → OPEN INSTRUCTIONS</strong>. If the service is just starting, wait a moment and reopen. The HTML file is located in the addon <code>resources/guide/buildbauer.html</code>.</p>
+</section>
+
+
+
+<section class="section" id="skingenerator">
+<h2>Skin generator</h2>
+<p>The <strong>Skin generator</strong> from the team <strong>IT('s) Possible</strong> is a free browser tool for your own Kodi interfaces. You design menus with buttons, lists, switches, widgets and images, adjust colors and backgrounds and export the result as an installable ZIP.</p>
+<div class="grid2">
+<div class="card"><h4>ADDON MENU</h4><p>Build your own <code>home.xml</code> for your addon, see changes in the live preview and use editor, image tools and ready-made templates.</p></div>
+<div class="card"><h4>TITAN MODE</h4><p>Create a real Kodi skin based on Estuary: with your own colors, background, logo, main menu, additional menu items and widgets. The elements can be moved freely.</p></div>
+</div>
+<p><a class="site-button" href="https://chrisophy.github.io/KSG" target="_blank" rel="noopener">OPEN SKIN GENERATOR</a></p>
+<div class="callout"><strong>Note:</strong> The generator runs in the browser and is not part of the wizard. Projects are automatically saved there in the browser; Then install the finished ZIP in Kodi as usual.</div>
+</section>
+
+<section class="section" id="paths">
+<h2>Platform paths and kodi.log</h2>
+<p><code>special://home</code> is Kodi's data folder. <code>special://profile</code> is normally <code>special://home/userdata</code>. The following paths are for normal installation; portable, store, flatpak or jailbreak variants may vary.</p>
+<div class="table-wrap"><table>
+<tr><th>system</th><th><code>special://home</code></th><th><code>kodi.log</code></th></tr>
+<tr><td>Windows</td><td><code>%APPDATA%\Kodi</code><br>e.g. b. <code>C:\Users\NAME\AppData\Roaming\Kodi</code></td><td><code>%APPDATA%\Kodi\kodi.log</code></td></tr>
+<tr><td>Windows portable</td><td><code>&lt;Kodi folder&gt;\portable_data</code></td><td><code>&lt;Kodi folder&gt;\portable_data\kodi.log</code></td></tr>
+<tr><td>Windows Store</td><td><code>%LOCALAPPDATA%\Packages\XBMCFoundation.Kodi_4n2hpmxwrvr6p\LocalCache\Roaming\Kodi</code></td><td>In the same folder: <code>kodi.log</code></td></tr>
+<tr><td>Android</td><td><code>/storage/emulated/0/Android/data/org.xbmc.kodi/files/.kodi</code><br>often too <code>/sdcard/Android/data/...</code></td><td><code>.../.kodi/temp/kodi.log</code></td></tr>
+<tr><td>Linux</td><td><code>~/.kodi</code></td><td><code>~/.kodi/temp/kodi.log</code></td></tr>
+<tr><td>Linux flat pack</td><td><code>~/.var/app/tv.kodi.Kodi/data</code></td><td><code>~/.var/app/tv.kodi.Kodi/data/temp/kodi.log</code></td></tr>
+<tr><td>LibreELEC / CoreELEC</td><td><code>/storage/.kodi</code></td><td><code>/storage/.kodi/temp/kodi.log</code></td></tr>
+<tr><td>macOS</td><td><code>~/Library/Application Support/Kodi</code></td><td><code>~/Library/Logs/kodi.log</code></td></tr>
+<tr><td>iOS / tvOS</td><td><code>/private/var/mobile/Library/Preferences/Kodi</code></td><td><code>/private/var/mobile/Library/Preferences/kodi.log</code></td></tr>
+</table></div>
+<div class="callout"><strong>Android:</strong> The folder <code>Android/data</code> is only visible to a limited extent on newer Android versions. Use the wizard's FTP server, a file manager with access, or ADB. <strong>iOS:</strong> Without a jailbreak, the folder is often not directly accessible; use a Kodi backup or a backup of the device.</div>
+<h3>What is where?</h3>
+<ul>
+<li><code>addons/</code>: installed addons, skins and repositories.</li>
+<li><code>userdata/</code>: Settings, Favorites, Sources, Keymaps and Databases.</li>
+<li><code>userdata/addon_data/</code>: Accounts, tokens and settings of individual addons.</li>
+<li><code>temp/</code>: temporary files and <code>kodi.log</code>; don't put it in the build.</li>
+<li><code>itspossible_backups/</code>: Wizard backups below <code>userdata/</code>.</li>
+</ul>
+<p>These paths are used in FTP, backup, restore and Kodi 19 settings swap. If a path does not exist, first check whether Kodi is running portable, as Flatpak or via the Microsoft Store.</p>
+</section>
+
+
+<section class="section" id="update">
+<h2>Update build</h2>
+<ol class="steps">
+<li><strong>Increase version:</strong> Enter a new version in the build window, e.g. b. <code>1.1.0</code>. Do not publish the same version with different content.</li>
+<li><strong>Create new ZIP:</strong> Repackage build. Keep the old ZIP for rollback.</li>
+<li><strong>Replace or re-upload ZIP:</strong> If the file name is the same, replace the file atomically. It's better to have a new file name with a version number so that caches and users don't get the old file.</li>
+<li><strong>Customize build list:</strong> <code>version</code>, <code>url</code> and if necessary <code>kodi</code>, Update icon, fanart and description.</li>
+<li><strong>Update source:</strong> In the wizard below <strong>BUILD SOURCES</strong> reload the list. Pay attention to browser and wizard caches.</li>
+<li><strong>Test again:</strong> Install on a clean test Kodi and check whether addons, skin and settings have been applied.</li>
+</ol>
+<div class="callout red"><strong>Self-packaged ZIPs:</strong> <code>addons/</code> and <code>userdata/</code> must be located directly in the ZIP folder, not in an additional subfolder like <code>MyBuild/addons/</code>. The wizard recognizes a single parent folder, but other tools and some build lists do not. If in doubt, check the ZIP structure with the validator and a test Kodi.</div>
+<h3>Rollback</h3>
+<p>Keep old ZIP and old list. In the event of an incorrect update, re-upload the previous ZIP, reset the list to the old version and reload the source. Users who have already updated will need to reinstall the older version or restore their backup.</p>
+</section>
+
+
+<section class="section" id="compatibility">
+<h2>Compatibility</h2>
+<div class="table-wrap"><table>
+<tr><th>Kodi</th><th>status</th><th>Settings</th><th>Note</th></tr>
+<tr><td>19 Matrix</td><td>supported</td><td><code>settings19.xml</code> after <code>settings.xml</code> rename</td><td>Python 3 era; older addons may be missing.</td></tr>
+<tr><td>20 Nexuses</td><td>supported</td><td>normal <code>settings.xml</code></td><td>The lowest common denominator for many existing builds.</td></tr>
+<tr><td>21Omega</td><td>supported</td><td>normal <code>settings.xml</code></td><td>Kodi 21.3 was the current stable line at the end of 2025.</td></tr>
+<tr><td>22 piers</td><td>intended / preliminary version</td><td>normal <code>settings.xml</code></td><td>2026 Beta/RC. Thoroughly test builds and addons before publishing.</td></tr>
+</table></div>
+<h3>Platforms</h3>
+<div class="table-wrap"><table>
+<tr><th>Platform</th><th>Wizard</th><th>Special feature</th></tr>
+<tr><td>Windows</td><td>supported</td><td>Pay attention to portable and store paths; Desktop browser selection available.</td></tr>
+<tr><td>Android</td><td>supported</td><td>Browser via package name; <code>Android/data</code> may be blocked; Use FTP or ADB.</td></tr>
+<tr><td>Linux</td><td>supported</td><td>Normal <code>~/.kodi</code>, Flatpak under <code>~/.var/app/tv.kodi.Kodi</code>.</td></tr>
+<tr><td>LibreELEC / CoreELEC</td><td>supported</td><td>Fixed paths underneath <code>/storage/.kodi</code>; SSH and FTP are typical accesses.</td></tr>
+<tr><td>macOS</td><td>supported</td><td>Data folder with spaces in path; Default browser or <code>open</code>.</td></tr>
+<tr><td>iOS / tvOS</td><td>restricted</td><td>File system often only via backup/jailbreak; Test guide and FTP usage beforehand.</td></tr>
+</table></div>
+<h3>If the field <code>kodi</code> doesn't fit</h3>
+<p>The wizard compares the main version, so <code>21</code> out <code>21.3</code>, with the main Kodi version installed. If there is a deviation, a warning appears: Skin and addons may become unusable; Installation is still possible after confirmation. In Turbo mode, such queries are skipped. The field is missing <code>kodi</code>, no test takes place.</p>
+<div class="callout"><strong>For builders:</strong> Enter the main version that was actually tested. A build for Kodi 21 should not be declared as Kodi 22 just because it “approximately” matches. Use separate builds or separate entries for multiple versions.</div>
+</section>
+
+<section class="section" id="troubleshooting">
+<h2>Troubleshooting</h2>
+<details><summary><strong>Build list remains empty</strong></summary><p>Check address directly for TXT, JSON or XML. The list must be accessible without login. <code>url</code> must point to a ZIP file. With JSON <code>builds</code>, <code>items</code> or use a direct list. Under <strong>BUILD SOURCES</strong> check whether the source is active.</p></details>
+<details><summary><strong>Build will not install</strong></summary><p>Check ZIP for a valid structure, check storage space and the Kodi log under <strong>MAINTENANCE → SHOW LOG</strong> view. In case of network errors, test the ZIP locally. Check whether <code>addons/</code> and <code>userdata/</code> located directly in the ZIP.</p></details>
+<details><summary><strong>Black screen or skin missing after installation</strong></summary><p>Most of the time the build does not match the Kodi version or the skin is incomplete. Restart Kodi, start with a different skin and restore the backup. Check whether the field <code>kodi</code> matches the main version installed and whether the build ran on a clean test Kodi.</p></details>
+<details><summary><strong>Addons are disabled after the build</strong></summary><p>Under <em>Add-ons → My Add-ons</em> activate the affected addons. In Wizard <strong>MAINTENANCE → ACTIVATE ADDONS</strong> execute. Missing dependencies or a version conflict are mentioned in the log; update addon and repository if necessary.</p></details>
+<details><summary><strong>Kodi no longer starts</strong></summary><p>Don't delete everything immediately. First restore the backup. Under Windows/Linux, rename the Kodi data folder, restart Kodi and then just <code>userdata</code> copy back from backup. On Android, stop Kodi and backup the data folder via file manager, FTP or ADB before making any changes. The paths are below <a href="#paths">Platform paths</a>.</p></details>
+<details><summary><strong>Download stops or is too large</strong></summary><p>Use direct ZIP address, check storage space and test file in private browser window. Host large builds via GitHub Releases or your own web space instead of via chat attachments and release pages. If the crash occurs repeatedly, download the ZIP locally once and then install it as a local build.</p></details>
+<details><summary><strong>Kodi 19 doesn't show any settings</strong></summary><p><code>settings19.xml</code> in <code>settings.xml</code> rename, save existing file and restart Kodi.</p></details>
+<details><summary><strong>FTP doesn't start</strong></summary><p>Occupy port, select another port or <code>Local only</code> test. The wizard automatically tries alternative ports. On Android, check the folder for write permissions; <code>/sdcard</code> is only reading.</p></details>
+<details><summary><strong>FTP is not accessible on the network</strong></summary><p><code>Only available locally</code> Turn it off, use the correct IP and check the firewall on the device. For Android/Windows the port must be allowed in the local network.</p></details>
+<details><summary><strong>Instructions do not open a browser</strong></summary><p>Under <strong>Settings → HELP &amp; INSTRUCTIONS</strong> the browser <strong>Automatically</strong> put. Choose an installed browser on Android. Enter the full path for your own command. The Guide service starts with Kodi; Wait briefly after a restart.</p></details>
+<details><summary><strong>Restore backup</strong></summary><p><strong>MAINTENANCE → RESTORE</strong>, select backup and restart Kodi. Backups are under <code>userdata/itspossible_backups/</code>. If Kodi no longer starts, back up the data folder externally and restore the backup manually.</p></details>
+<details><summary><strong>Check log</strong></summary><p><strong>MAINTENANCE → SHOW LOG</strong> shows the last 150,000 characters. After errors in the area <code>IT'S POSSIBLE WIZARD</code> search. Depending on the system, the file is located in <code>temp</code>-folder; the exact paths are below <a href="#paths">Platform paths</a>.</p></details>
+<details><summary><strong>Kodi version doesn't work</strong></summary><p>The wizard warns about a different major version. After confirmation it installs anyway; in turbo mode without query. Skin and addons may become unusable. Better to use the appropriate build.</p></details>
+<h3>Frequently asked questions</h3>
+<div class="faq">
+<details><summary><strong>Does the build ZIP have to be in the same folder as the list?</strong></summary><p>No. What is crucial is completeness <code>url</code> in the list. Both files can be on different hosts as long as they can be accessed without login.</p></details>
+<details><summary><strong>Can I activate multiple build lists at the same time?</strong></summary><p>Yes. Under <strong>BUILD SOURCES</strong> Multiple sources can be selected. The builds are merged and sorted according to the selected criterion.</p></details>
+<details><summary><strong>Why is my build marked as Adult?</strong></summary><p>The field <code>adults</code> controls visibility. Adult builds only appear when <code>show_adult</code> in <code>itspossible.json</code> on <code>true</code> stands.</p></details>
+<details><summary><strong>Where can I find the log file?</strong></summary><p>On Windows <code>%APPDATA%\Kodi\kodi.log</code>, on Android in <code>.kodi/temp</code>folder, on Linux <code>~/.kodi/temp/kodi.log</code>, under LibreELEC <code>/storage/.kodi/temp/kodi.log</code> and on macOS <code>~/Library/Logs/kodi.log</code>. The full table is below <a href="#paths">Platform paths</a>.</p></details>
+<details><summary><strong>Can I pass on addon data?</strong></summary><p>Only if no accounts, tokens, keys or personal data are included and the addon license allows sharing. If in doubt, leave out addon data.</p></details>
+</div>
+</section>
+
+<section class="section" id="checklist">
+<h2>Build builder checklist</h2>
+<div class="progress"><span id="progress-bar"></span></div>
+<p id="progress-text" aria-live="polite">0 out of 12 done</p>
+<ul class="checklist">
+<li><input type="checkbox" class="task" data-key="kodi-clean"><span>Test Kodi set up with the desired skin and addons.</span></li>
+<li><input type="checkbox" class="task" data-key="addons-tested"><span>All addons started once and settings checked.</span></li>
+<li><input type="checkbox" class="task" data-key="storage"><span>Build location is writable and has enough space.</span></li>
+<li><input type="checkbox" class="task" data-key="build-created"><span>Build ZIP created in the wizard.</span></li>
+<li><input type="checkbox" class="task" data-key="clean-install"><span>Build installed and tested on a clean Kodi.</span></li>
+<li><input type="checkbox" class="task" data-key="metadata"><span>Name, version, Kodi version, icon and fanart set.</span></li>
+<li><input type="checkbox" class="task" data-key="list"><span>Build list published as TXT, JSON or XML.</span></li>
+<li><input type="checkbox" class="task" data-key="url"><span>ZIP address and list address can be accessed without login.</span></li>
+<li><input type="checkbox" class="task" data-key="backup"><span>Backup of your own Kodi installation created.</span></li>
+<li><input type="checkbox" class="task" data-key="ftp"><span>FTP access tested if uploads are running via it.</span></li>
+<li><input type="checkbox" class="task" data-key="tokens"><span>Passwords, API keys, Debrid/Trakt tokens and personal information removed from the build ZIP.</span></li>
+<li><input type="checkbox" class="task" data-key="rights"><span>Rights for skin, addons and content clarified; Only pass on permitted components.</span></li>
+</ul>
+<p><button id="reset-checklist" type="button">RESET CHECKLIST</button></p>
+<div class="callout green">The checkmarks are only saved locally in the browser. They are not sent to the wizard. If the memory is locked, the checklist still works, just without permanent storage.</div>
+</section>
+
+<button class="back-top" id="back-top" type="button" aria-label="Back to top">UP</button>
+<footer>IT'S-POSSIBLE EDITION · KODI 19–22 · BUILD BUILDERS' GUIDE · 2026.11.11<br>Support &amp; Feedback: <a href="https://github.com/mr-evil1" target="_blank" rel="noopener">github.com/mr-evil1</a></footer>
+</main>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const sections = Array.from(document.querySelectorAll(".section"));
+const navLinks = Array.from(document.querySelectorAll("#nav-links a"));
+const search = $("search");
+const searchEmpty = $("search-empty");
+const guideNav = $("guide-nav");
+const navToggle = $("nav-toggle");
+const backTop = $("back-top");
+function setNav(open) {
+  guideNav.classList.toggle("open", open);
+  navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  navToggle.textContent = open ? "CLOSE" : "MENU";
+}
+navToggle.addEventListener("click", () => setNav(!guideNav.classList.contains("open")));
+if (window.matchMedia("(max-width:1000px)").matches) setNav(false);
+navLinks.forEach((link) => link.addEventListener("click", () => {
+  if (window.matchMedia("(max-width:1000px)").matches) setNav(false);
+}));
+search.addEventListener("input", () => {
+  const query = search.value.trim().toLowerCase();
+  let visible = 0;
+  sections.forEach((section) => {
+    const match = query.length === 0 || section.textContent.toLowerCase().includes(query);
+    section.classList.toggle("hidden", query.length > 0 && !match);
+    if (match) visible += 1;
+    if (query.length > 0) {
+      section.querySelectorAll("details").forEach((details) => {
+        if (details.textContent.toLowerCase().includes(query)) details.open = true;
+      });
+    }
+  });
+  navLinks.forEach((link) => {
+    const target = document.querySelector(link.getAttribute("href"));
+    link.classList.toggle("hidden", target ? target.classList.contains("hidden") : false);
+  });
+  searchEmpty.classList.toggle("hidden", query.length === 0 || visible > 0);
+});
+function fallbackCopy(value) {
+  const area = document.createElement("textarea");
+  area.value = value;
+  document.body.appendChild(area);
+  area.select();
+  document.execCommand("copy");
+  area.remove();
+}
+async function copyValue(value, button, label) {
+  try {
+    await navigator.clipboard.writeText(value);
+  } catch (error) {
+    fallbackCopy(value);
+  }
+  const old = button.textContent;
+  button.textContent = label;
+  setTimeout(() => { button.textContent = old; }, 1400);
+}
+document.querySelectorAll(".copy").forEach((button, index) => {
+  button.setAttribute("aria-label", "Code block " + (index + 1) + " copy");
+  button.addEventListener("click", () => {
+    const code = button.parentElement.querySelector("code").innerText;
+    copyValue(code, button, "COPIED");
+  });
+});
+const printState = new Map();
+window.addEventListener("beforeprint", () => {
+  printState.clear();
+  document.querySelectorAll("details").forEach((details) => {
+    printState.set(details, details.open);
+    details.open = true;
+  });
+});
+window.addEventListener("afterprint", () => {
+  printState.forEach((open, details) => { details.open = open; });
+  printState.clear();
+});
+$("print-button").addEventListener("click", () => window.print());
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      navLinks.forEach((link) => link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id));
+    });
+  }, {rootMargin: "-15% 0px -70% 0px", threshold: 0});
+  sections.forEach((section) => observer.observe(section));
+}
+backTop.addEventListener("click", () => window.scrollTo({top: 0, behavior: "smooth"}));
+window.addEventListener("scroll", () => backTop.classList.toggle("show", window.scrollY > 700), {passive: true});
+function xmlEscape(value) {
+  return String(value || "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+}
+const buildRows = $("build-rows");
+function makeBuildRow(values = {}) {
+  const row = document.createElement("div");
+  row.className = "build-row";
+  row.innerHTML = `<div class="row-head"><strong class="row-title">Build</strong><button class="remove-build" type="button">REMOVE</button></div><div class="generator compact"><div><label>Name</label><input class="b-name" aria-label="Build name"></div><div><label>Version</label><input class="b-version" aria-label="Build version"></div><div><label>Kodi version</label><input class="b-kodi" aria-label="Kodi version" inputmode="decimal"></div><div class="wide"><label>ZIP address</label><input class="b-url" aria-label="ZIP address" inputmode="url"></div><div class="wide"><label>Description</label><input class="b-description" aria-label="Description"></div></div>`;
+  row.querySelector(".b-name").value = values.name || "My Build";
+  row.querySelector(".b-version").value = values.version || "1.0";
+  row.querySelector(".b-kodi").value = values.kodi || "22";
+  row.querySelector(".b-url").value = values.url || "https://example.com/builds/my-build.zip";
+  row.querySelector(".b-description").value = values.description || "My Kodi build";
+  return row;
+}
+function renumberBuilds() {
+  const rows = buildRows.querySelectorAll(".build-row");
+  Array.from(rows).forEach((row, index) => {
+    row.querySelector(".row-title").textContent = "Build " + (index + 1);
+    row.querySelector(".remove-build").style.display = rows.length > 1 ? "" : "none";
+  });
+}
+function addBuild(values) {
+  buildRows.appendChild(makeBuildRow(values));
+  renumberBuilds();
+  updateGenerator();
+}
+buildRows.addEventListener("click", (event) => {
+  const button = event.target.closest(".remove-build");
+  if (!button || buildRows.querySelectorAll(".build-row").length <= 1) return;
+  button.closest(".build-row").remove();
+  renumberBuilds();
+  updateGenerator();
+});
+buildRows.addEventListener("input", updateGenerator);
+$("gen-add").addEventListener("click", () => addBuild({name: "Another build", version: "1.0", kodi: "22", url: "https://example.com/builds/another-build.zip", description: "Another Kodi build"}));
+function collectBuilds() {
+  return Array.from(buildRows.querySelectorAll(".build-row")).map((row) => ({
+    name: row.querySelector(".b-name").value.trim(),
+    version: row.querySelector(".b-version").value.trim(),
+    kodi: row.querySelector(".b-kodi").value.trim(),
+    url: row.querySelector(".b-url").value.trim(),
+    description: row.querySelector(".b-description").value.trim()
+  })).filter((build) => build.name || build.version || build.url);
+}
+function commonMeta() {
+  return {
+    icon: $("gen-icon").value.trim(),
+    fanart: $("gen-fanart").value.trim(),
+    adult: $("gen-adult").checked
+  };
+}
+function updateGenerator() {
+  const builds = collectBuilds();
+  const format = $("gen-format").value;
+  const meta = commonMeta();
+  const output = $("gen-output");
+  if (!builds.length) {
+    output.value = "";
+    return;
+  }
+  if (format === "txt") {
+    output.value = builds.map((build) => [build.name, build.version, build.url].join("|")).join("\n");
+  } else if (format === "attribute") {
+    output.value = builds.map((build) => {
+      const lines = ['name="' + build.name + '"', 'version="' + build.version + '"', 'url="' + build.url + '"', 'kodi="' + build.kodi + '"'];
+      if (meta.icon) lines.push('icon="' + meta.icon + '"');
+      if (meta.fanart) lines.push('fanart="' + meta.fanart + '"');
+      lines.push('adult="' + (meta.adult ? "Yes" : "No") + '"', 'description="' + build.description + '"');
+      return lines.join("\n");
+    }).join("\n\n");
+  } else if (format === "json") {
+    output.value = JSON.stringify({builds: builds.map((build) => ({name: build.name, version: build.version, kodi: build.kodi, url: build.url, icon: meta.icon || undefined, fanart: meta.fanart || undefined, description: build.description, adult: meta.adult}))}, null, 2);
+  } else {
+    const items = builds.map((build) => {
+      const attrs = [["name", build.name], ["version", build.version], ["kodi", build.kodi], ["url", build.url]];
+      if (meta.icon) attrs.push(["icon", meta.icon]);
+      if (meta.fanart) attrs.push(["fanart", meta.fanart]);
+      attrs.push(["adult", meta.adult ? "Yes" : "No"], ["description", build.description]);
+      return "  <build\n" + attrs.map((pair) => "    " + pair[0] + '="' + xmlEscape(pair[1]) + '"').join("\n") + " />";
+    }).join("\n");
+    output.value = '<?xml version="1.0" encoding="UTF-8"?>\n<builds>\n' + items + '\n</builds>';
+  }
+}
+["gen-format", "gen-icon", "gen-fanart", "gen-adult"].forEach((id) => {
+  $(id).addEventListener("input", updateGenerator);
+  $(id).addEventListener("change", updateGenerator);
+});
+$("gen-copy").addEventListener("click", () => copyValue($("gen-output").value, $("gen-copy"), "COPIED"));
+const sourceRows = $("source-rows");
+function makeSourceRow(values = {}) {
+  const row = document.createElement("div");
+  row.className = "source-row";
+  row.innerHTML = `<div class="row-head"><strong class="row-title">Source</strong><button class="remove-source" type="button">REMOVE</button></div><div class="generator compact"><div><label>ID</label><input class="s-id" aria-label="Source ID"></div><div><label>Name</label><input class="s-name" aria-label="Source name"></div><div class="wide"><label>List address</label><input class="s-url" aria-label="List address" inputmode="url"></div></div>`;
+  row.querySelector(".s-id").value = values.id || "my-builds";
+  row.querySelector(".s-name").value = values.name || "My Builds";
+  row.querySelector(".s-url").value = values.url || "https://example.com/builds.json";
+  return row;
+}
+function renumberSources() {
+  const rows = sourceRows.querySelectorAll(".source-row");
+  Array.from(rows).forEach((row, index) => {
+    row.querySelector(".row-title").textContent = "Source " + (index + 1);
+    row.querySelector(".remove-source").style.display = rows.length > 1 ? "" : "none";
+  });
+}
+function addSource(values) {
+  sourceRows.appendChild(makeSourceRow(values));
+  renumberSources();
+  updateSources();
+}
+sourceRows.addEventListener("click", (event) => {
+  const button = event.target.closest(".remove-source");
+  if (!button || sourceRows.querySelectorAll(".source-row").length <= 1) return;
+  button.closest(".source-row").remove();
+  renumberSources();
+  updateSources();
+});
+sourceRows.addEventListener("input", updateSources);
+$("source-add").addEventListener("click", () => addSource({id: "another-source", name: "Another source", url: "https://example.com/more-builds.json"}));
+function updateSources() {
+  const sources = Array.from(sourceRows.querySelectorAll(".source-row")).map((row) => ({
+    id: row.querySelector(".s-id").value.trim(),
+    name: row.querySelector(".s-name").value.trim(),
+    url: row.querySelector(".s-url").value.trim()
+  })).filter((source) => source.id || source.name || source.url);
+  if (!sources.length) {
+    $("source-output").value = "";
+    return;
+  }
+  $("source-output").value = JSON.stringify({build_sources: sources, active_build_sources: sources.map((source) => source.id)}, null, 2);
+}
+$("source-copy").addEventListener("click", () => copyValue($("source-output").value, $("source-copy"), "COPIED"));
+function urlProblems(value, label, results) {
+  const url = String(value || "").trim();
+  if (!url) {
+    results.push(["error", label + ": url is missing."]);
+    return;
+  }
+  if (/\s/.test(url)) results.push(["warn", label + ": The address contains a space. Write it as %20."]);
+  if (/^http:\/\//i.test(url)) results.push(["warn", label + ": http instead of https. Many devices block unencrypted downloads."]);
+  if (/dropbox\.com/i.test(url) && !/[?&]dl=1(?:&|$)/i.test(url)) results.push(["warn", label + ": Dropbox link does not look direct. Use ?dl=1."]);
+  if (/drive\.google\.com/i.test(url)) results.push(["warn", label + ": Google Drive links often return a confirmation page instead of the file."]);
+  if (!/^https?:\/\//i.test(url)) {
+    results.push(["warn", label + ": Relative or unknown address. It only works with a known list address."]);
+    return;
+  }
+  try {
+    const parsed = new URL(url);
+    if (!parsed.pathname.toLowerCase().endsWith(".zip")) results.push(["warn", label + ": The address does not end in .zip. Does it really point to the build ZIP?"]);
+  } catch (error) {
+    results.push(["error", label + ": The address is not a valid URL."]);
+  }
+}
+function parseJsonList(raw, results) {
+  let data;
+  try { data = JSON.parse(raw); } catch (error) { results.push(["error", "JSON syntax: " + error.message]); return []; }
+  let items = data;
+  if (data && !Array.isArray(data)) items = data.builds || data.items;
+  if (!Array.isArray(items)) { results.push(["error", "JSON contains neither builds nor items as a list."]); return []; }
+  return items.map((item, index) => {
+    if (!item || typeof item !== "object" || Array.isArray(item)) { results.push(["error", "Build " + (index + 1) + " is not an object."]); return null; }
+    const url = item.url || item.zip || "";
+    if (!item.name) results.push(["warn", "Build " + (index + 1) + ": name is missing."]);
+    if (!item.version) results.push(["warn", "Build " + (index + 1) + ": version is missing."]);
+    urlProblems(url, "Build " + (index + 1), results);
+    return {name: item.name || "", version: item.version || "", url: url};
+  }).filter(Boolean);
+}
+function parseXmlList(raw, results) {
+  const doc = new DOMParser().parseFromString(raw, "application/xml");
+  if (doc.querySelector("parsererror")) { results.push(["error", "XML syntax is invalid."]); return []; }
+  const nodes = Array.from(doc.querySelectorAll("build, item"));
+  if (!nodes.length) { results.push(["error", "XML contains no build or item elements."]); return []; }
+  return nodes.map((node, index) => {
+    const field = (name) => node.getAttribute(name) || (node.querySelector(name) ? node.querySelector(name).textContent.trim() : "");
+    const url = field("url") || field("zip");
+    if (!field("name")) results.push(["warn", "Build " + (index + 1) + ": name is missing."]);
+    if (!field("version")) results.push(["warn", "Build " + (index + 1) + ": version is missing."]);
+    urlProblems(url, "Build " + (index + 1), results);
+    return {name: field("name"), version: field("version"), url: url};
+  });
+}
+function parseTxtList(raw, results) {
+  const content = raw.replace(/^\uFEFF/, "").trim();
+  if (!content) { results.push(["error", "The input is empty."]); return []; }
+  if (/^\s*name\s*=/im.test(content)) {
+    const blocks = content.split(/(?=^\s*name\s*=\s*")/im).filter((block) => block.trim());
+    return blocks.map((block, index) => {
+      const fields = {};
+      block.replace(/^\s*([A-Za-z_]+)\s*=\s*"([^"]*)"\s*$/gm, (match, key, value) => { fields[key.toLowerCase()] = value; return match; });
+      const url = fields.url || fields.zip || "";
+      if (!fields.name) results.push(["warn", "Block " + (index + 1) + ": name is missing."]);
+      if (!fields.version) results.push(["warn", "Block " + (index + 1) + ": version is missing."]);
+      urlProblems(url, "Block " + (index + 1), results);
+      return {name: fields.name || "", version: fields.version || "", url: url};
+    });
+  }
+  return content.split(/\r?\n/).map((line) => line.trim()).filter(Boolean).map((line, index) => {
+    const parts = line.split(/[|;]/).map((part) => part.trim());
+    let item;
+    if (parts.length >= 3) item = {name: parts[0], version: parts[1], url: parts[2]};
+    else if (parts.length === 2) item = {name: parts[0], version: "", url: parts[1]};
+    else if (parts.length === 1 && parts[0].includes("://")) item = {name: "", version: "", url: parts[0]};
+    else { results.push(["error", "Line " + (index + 1) + ": Name, version, and URL could not be read."]); return null; }
+    if (!item.name) results.push(["warn", "Line " + (index + 1) + ": name is missing."]);
+    if (!item.version) results.push(["warn", "Line " + (index + 1) + ": version is missing."]);
+    urlProblems(item.url, "Line " + (index + 1), results);
+    return item;
+  }).filter(Boolean);
+}
+function renderValidation(results, count) {
+  const output = $("validator-output");
+  output.textContent = "";
+  const errors = results.filter((item) => item[0] === "error").length;
+  const warnings = results.filter((item) => item[0] === "warn").length;
+  const summary = document.createElement("div");
+  summary.className = "result " + (errors ? "error" : warnings ? "warn" : "ok");
+  summary.textContent = errors ? errors + " errors, " + warnings + " warnings. Please correct." : warnings ? count + " build(s) read, " + warnings + " warning(s)." : count + " build(s) read. No problems found.";
+  output.appendChild(summary);
+  if (results.length) {
+    const list = document.createElement("ul");
+    results.forEach((item) => {
+      const entry = document.createElement("li");
+      entry.textContent = item[1];
+      list.appendChild(entry);
+    });
+    summary.appendChild(list);
+  }
+}
+$("validate-button").addEventListener("click", () => {
+  const raw = $("validator-input").value.trim();
+  let format = $("validator-format").value;
+  if (format === "auto") {
+    if (/^[\[{]/.test(raw)) format = "json";
+    else if (/^</.test(raw)) format = "xml";
+    else format = "txt";
+  }
+  const results = [];
+  let items = [];
+  if (format === "json") items = parseJsonList(raw, results);
+  else if (format === "xml") items = parseXmlList(raw, results);
+  else items = parseTxtList(raw, results);
+  if (!items.length) results.push(["error", "No valid builds found."]);
+  renderValidation(results, items.length);
+});
+const tasks = Array.from(document.querySelectorAll(".task"));
+const storageKey = "itspossible-buildbauer-checklist";
+function updateProgress() {
+  const done = tasks.filter((task) => task.checked).length;
+  $("progress-text").textContent = done + " of " + tasks.length + " completed";
+  $("progress-bar").style.width = (done / tasks.length * 100) + "%";
+}
+function readChecklist() {
+  try { return JSON.parse(localStorage.getItem(storageKey) || "{}") || {}; } catch (error) { return {}; }
+}
+function writeChecklist() {
+  const saved = {};
+  tasks.forEach((task) => { saved[task.dataset.key] = task.checked; });
+  try { localStorage.setItem(storageKey, JSON.stringify(saved)); } catch (error) {}
+}
+const savedTasks = readChecklist();
+tasks.forEach((task) => { task.checked = Boolean(savedTasks[task.dataset.key]); });
+tasks.forEach((task) => task.addEventListener("change", () => { writeChecklist(); updateProgress(); }));
+$("reset-checklist").addEventListener("click", () => {
+  tasks.forEach((task) => { task.checked = false; });
+  try { localStorage.removeItem(storageKey); } catch (error) {}
+  updateProgress();
+});
+addBuild({name: "My Build", version: "1.0", kodi: "22", url: "https://example.com/builds/my-build.zip", description: "My Kodi 22 build"});
+addSource({id: "my-builds", name: "My Builds", url: "https://example.com/builds.json"});
+updateGenerator();
+updateSources();
+updateProgress();
+</script>
+</body>
+</html>
