@@ -1711,7 +1711,7 @@ Die Auswahl des Nutzers liegt in `special://profile/addon_data/<addon-id>/deskto
 ### Einsteiger: drei Schritte
 
 1. **Name:** Wie soll das Addon in Kodi heißen? Darunter siehst du die Kodi-Kennung, z.B. `plugin.video.kodidesktop`.
-2. **Stil wählen:** Tippe eine der 14 Karten an. Oben stehen die vier **klassischen Stile** (Ubuntu, Windows, Bunt, Dunkel), die du im Designer frei änderst. Darunter das **Stil-Paket** mit Retro, Grafit, Konsole, Bergsee, fünf Stilen nach Skins von mr-evil1 und dem **IT('s) Possible Startmenü**. Diese kommen fertig gebaut mit und lassen sich über **💻 Editor** ändern. Der gewählte Stil ist der **Startstil**. Der Nutzer kann ihn in Kodi später wechseln ([Kapitel 61](#k61)).
+2. **Stil wählen:** Tippe eine der 14 Karten an. Oben stehen die vier **klassischen Stile** (Ubuntu, Windows, Bunt, Dunkel), die du im Designer frei änderst. Darunter das **Stil-Paket** mit Retro, Grafit, Konsole, Bergsee, fünf Stilen nach Skins von mr-evil1 und dem **IT('s) Possible Startmenü**. Diese kommen fertig gebaut mit. Im Designer stehen sie als **📦-Reiter** neben den Seiten: Ein Tipp zeigt die Vorschau, dort tauschst du den Hintergrund oder öffnest die Datei im **💻 Editor**. Der gewählte Stil ist der **Startstil**. Der Nutzer kann ihn in Kodi später wechseln ([Kapitel 61](#k61)).
 3. **Akzentfarbe:** Das ist die Farbe der ausgewählten Kachel. Mit dem Haken **passend zum Stil** (Standard) nimmt jeder Stil seine eigene Farbe. Ziehst du die Farbe auf einen eigenen Wert, gilt dieser für alle klassischen Stile. Die Paket-Stile behalten ihre Farben.
 
 Dann **✨ Desktop erstellen**. Der Generator fragt vorher, ob das aktuelle Projekt ersetzt werden darf – sichere es bei Bedarf vorher mit **💾 Speichern**. Danach ist das fertige Projekt geladen. **▶ Testen** zeigt die Seiten, **⬇ ZIP exportieren** erzeugt das Addon, die Installation läuft wie in [Kapitel 16](#k16).
@@ -1807,7 +1807,7 @@ Nach dem Erstellen ist das Ergebnis ein **ganz normales Projekt**. Du kannst all
 |---|---|
 | `home`, `home_win`, `home_bunt`, `home_dunkel` | Desktop je Stil: Hintergrund, **Kachel-Raster** (Liste mit der Kodi-ID 100), Taskleiste |
 | `ordner`, `ordner_win`, `ordner_bunt`, `ordner_dunkel` | Ordner-Ansicht je Stil: Liste mit **„Automatisch aus Kodi“** ([Kapitel 19](#k19)) und Taskleiste |
-| `home_retro` … `home_itsp`, `ordner_retro` … `ordner_itsp` | **Stil-Paket**: kommt beim Export fertig dazu (Fenster, Bilder, Einträge in `pages.json`). Nicht im Designer, aber im **💻 Editor** als Datei änderbar. |
+| `home_retro` … `home_itsp`, `ordner_retro` … `ordner_itsp` | **Stil-Paket**: kommt beim Export fertig dazu (Fenster, Bilder, Einträge in `pages.json`). Im Designer als **📦-Reiter** mit Vorschau und „🎨 Hintergrund ersetzen“, Texte, Farben und Positionen im **💻 Editor**. |
 
 Mit der Auswahl „Stile im Addon“ im Assistenten gibt es entsprechend weniger Seiten. Der Startstil steht an erster Stelle.
 

@@ -2671,7 +2671,7 @@ Profi|🔁|Container neu laden|Container.Refresh|Lädt die aktuelle Liste neu`.s
     }
 
     function renderPages() {
-      $('pages').innerHTML = S.pages.map((p, i) => `<button class="btn ${i === S.cur ? 'pri' : ''}" onclick="gotoPage(${i})">${i === 0 ? '🏠 ' : ''}${p.dlg ? '🪟 ' : ''}${esc(p.name)}</button>`).join('') +
+      $('pages').innerHTML = S.pages.map((p, i) => `<button class="btn ${i === S.cur ? 'pri' : ''}" onclick="gotoPage(${i})">${i === 0 ? '🏠 ' : ''}${p.dlg ? '🪟 ' : ''}${esc(p.name)}</button>`).join('') + kitTabs() +
         `<button class="btn" onclick="addPage()">＋ Seite</button><button class="btn" onclick="renamePage()">✏ Umbenennen</button><button class="btn" onclick="showPageBg()">🎨 Hintergrund</button>${S.cur > 1 ? '<button class="btn" aria-label="Seite nach links" onclick="movePage(-1)">◀</button>' : ''}${S.cur > 0 && S.cur < S.pages.length - 1 ? '<button class="btn" aria-label="Seite nach rechts" onclick="movePage(1)">▶</button>' : ''}${S.cur > 0 ? '<button class="btn" onclick="delPage()">🗑 Seite löschen</button>' : ''}`;
     }
 
@@ -6597,11 +6597,189 @@ if __name__ == '__main__':
           pj.actions[pid][String(st.list)] = srcA;
           pj.lists[pid] = Object.assign(pj.lists[pid] || {}, { [String(st.list)]: srcL });
         }
-        (kp.xml.match(/[A-Za-z0-9_.\-]+\.(?:png|jpg)/g) || []).forEach(n => { if (K.media[n] && !F[MED + n]) F[MED + n] = { b64: K.media[n] }; });
+        (kp.xml.match(/[A-Za-z0-9_.\-]+\.(?:png|jpg)/g) || []).forEach(n => { if (K.media[n] && !F[MED + n]) F[MED + n] = { b64: S.desk.bg && S.desk.bg[n] ? b64(S.desk.bg[n]) : K.media[n] }; });
       }));
       const st0 = sty.find(st => st.key === S.desk.start);
       if (st0 && pj.pages.some(q => q.id === st0.home)) pj.start = st0.home;
       F['pages.json'] = JSON.stringify(pj, null, 2);
+    }
+
+    function kitPageIds() {
+      if (!S.desk || !S.desk.kit || !S.desk.kit.length) return [];
+      let K; try { K = deskKit(); } catch (e) { return []; }
+      const out = [];
+      K.styles.filter(st => S.desk.kit.includes(st.key)).forEach(st => [st.home, st.browse].forEach(pid => { if (K.pages[pid] && !out.includes(pid)) out.push(pid); }));
+      return out;
+    }
+    function kitTabs() {
+      const ids = kitPageIds();
+      if (!ids.length) return '';
+      const K = deskKit();
+      return ids.map(pid => `<button class="btn" style="border-style:dashed" title="Paket-Stil: Vorschau, Editor, Hintergrund" onclick="kitShow('${pid}')">📦 ${esc(K.pages[pid].entry.name)}</button>`).join('');
+    }
+    function kitMedia(n) {
+      if (S.desk && S.desk.bg && S.desk.bg[n]) return S.desk.bg[n];
+      const K = deskKit(), b = K.media[n] || K.common.media[n];
+      return b ? 'data:' + (/\.jpg$/.test(n) ? 'image/jpeg' : 'image/png') + ';base64,' + b : '';
+    }
+    function kitItems(browse) {
+      const p = S.pages.find(q => q.els.some(e => e.type === 'list' && e.desk === 1)), g = p && p.els.find(e => e.type === 'list' && e.desk === 1);
+      const pics = g ? (g.items || []).slice(0, 8).map(it => S.imgs[it.img] && S.imgs[it.img].d).filter(Boolean) : [];
+      const names = browse ? ['Suche', 'Neu hinzugefügt', 'Alle Filme A-Z', 'Nach Jahren', 'Serien', 'Genres', 'Live TV', 'Einstellungen']
+        : ['Favoriten', 'Dateien', 'Videos', 'Musik', 'Bilder', 'Live TV', 'Addon-Browser', 'Einstellungen'];
+      return Array.from({ length: 40 }, (_, i) => ({ l: names[i % names.length], t: pics.length ? pics[i % pics.length] : '' }));
+    }
+    function kitInfo(str, it) {
+      const d = new Date(), pad = n => String(n).padStart(2, '0');
+      const WD = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'], MO = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+      const date = f => f.replace('dddd', WD[d.getDay()]).replace('mmmm', MO[d.getMonth()]).replace('yyyy', String(d.getFullYear())).replace('dd', pad(d.getDate())).replace(/\bd\b/, String(d.getDate())).replace('mm', pad(d.getMonth() + 1)).replace('yy', String(d.getFullYear()).slice(2));
+      return String(str).replace(/\$INFO\[([^\]]+)\]/g, (m0, k) => {
+        if (k === 'System.Time') return pad(d.getHours()) + ':' + pad(d.getMinutes());
+        let m = k.match(/^System\.Date\((.*)\)$/);
+        if (m) return date(m[1]);
+        m = k.match(/^(?:Container\(\d+\)\.)?ListItem\.(.+)$/);
+        if (m) { if (m[1] === 'Label') return it.l; if (m[1] === 'Property(kfe.plot)') return 'Kurze Beschreibung des gewählten Eintrags. Hier steht der Text, den das Addon mitliefert.'; return ''; }
+        m = k.match(/^Window\.Property\((.+)\)$/);
+        if (m) return ({ 'desk.status': 'Desktop - 8 Symbole', 'kfe.title': 'Mein Addon', 'desk.stylebtn': '1' })[m[1]] || '';
+        return '';
+      });
+    }
+    function kitCond(c, focus) {
+      return String(c).split('|').some(part => part.split('+').every(t => {
+        t = t.trim(); let neg = false, v = true, m;
+        if (t[0] === '!') { neg = true; t = t.slice(1).trim(); }
+        if ((m = t.match(/^Control\.HasFocus\((\d+)\)$/))) v = +m[1] === focus;
+        else if ((m = t.match(/^String\.IsEmpty\(Window\.Property\((.+)\)\)$/))) v = m[1] !== 'desk.stylebtn';
+        else if (/^Integer\.IsEqual\(/.test(t)) v = false;
+        return neg ? !v : v;
+      }));
+    }
+    function kitCol(a) {
+      const h = String(a || '').trim();
+      if (!/^[0-9a-fA-F]{8}$/.test(h)) return null;
+      return { r: parseInt(h.slice(2, 4), 16), g: parseInt(h.slice(4, 6), 16), b: parseInt(h.slice(6, 8), 16), a: parseInt(h.slice(0, 2), 16) / 255 };
+    }
+    const kitRgba = c => c ? `rgba(${c.r},${c.g},${c.b},${c.a.toFixed(3)})` : '#fff';
+    const KIT_FONT = { font10: 23, font12: 25, font13: 29, font14: 33, font27: 38, font30: 42, font36: 48, font37: 50, font45: 58, font52: 66, font60: 76 };
+    function kitText(t) {
+      let h = esc(t), up = /\[UPPERCASE\]/.test(h);
+      h = h.replace(/\[\/?UPPERCASE\]/g, '').replace(/\[B\]/g, '<b>').replace(/\[\/B\]/g, '</b>').replace(/\[COLOR [^\]]+\]|\[\/COLOR\]/g, '');
+      return up ? `<span style="text-transform:uppercase">${h}</span>` : h;
+    }
+    function kitTex(tx, box, asp, it) {
+      if (!tx) return '';
+      const raw = tx.textContent.trim(), col = kitCol(tx.getAttribute('colordiffuse')), bd = tx.getAttribute('border'), mask = tx.getAttribute('diffuse') || '';
+      let m;
+      if (raw === 'white.png') return `<div style="${box}background:${col ? kitRgba(col) : '#fff'}"></div>`;
+      if ((m = raw.match(/^round_(\d+)\.png$/))) return `<div style="${box}background:${col ? kitRgba(col) : '#fff'};border-radius:${m[1]}px"></div>`;
+      if ((m = raw.match(/^ring_(\d+)_(\d+)\.png$/))) return `<div style="${box}box-sizing:border-box;border:${m[2]}px solid ${col ? kitRgba(col) : '#fff'};border-radius:${m[1]}px"></div>`;
+      let src = '';
+      if (/^\$INFO\[/.test(raw)) src = /Art\(thumb\)|Icon\]/.test(raw) ? (it.t || '') : '';
+      else src = kitMedia(raw);
+      if (!src) return '';
+      const size = asp === 'keep' ? 'contain' : asp === 'scale' ? 'cover' : '100% 100%';
+      const rad = (m = mask.match(/_(\d+)\.png$/)) ? `border-radius:${m[1]}px;` : '';
+      const op = col ? `opacity:${col.a.toFixed(3)};` : '';
+      if (bd) { const b = bd.split(',').map(x => parseInt(x, 10) || 0); return `<div style="${box}box-sizing:border-box;border-style:solid;border-width:${b[1]}px ${b[2]}px ${b[3]}px ${b[0]}px;border-image:url('${src}') ${b[1]} ${b[2]} ${b[3]} ${b[0]} fill stretch;${op}"></div>`; }
+      if (col && !(col.r === 255 && col.g === 255 && col.b === 255)) return `<div style="${box}background:rgb(${col.r},${col.g},${col.b});-webkit-mask:url('${src}') center/${size} no-repeat;mask:url('${src}') center/${size} no-repeat;${op}"></div>`;
+      return `<div style="${box}background:url('${src}') center/${size} no-repeat;${rad}${op}"></div>`;
+    }
+    function kitCtl(el, focus, it, browse) {
+      const kids = Array.from(el.children), g = t => { const n = kids.find(c => c.tagName === t); return n ? n.textContent : null; }, n = t => parseInt(g(t) || '0', 10);
+      if (!kids.filter(c => c.tagName === 'visible').every(v => kitCond(v.textContent, focus))) return '';
+      const type = el.getAttribute('type'), id = parseInt(el.getAttribute('id') || '0', 10);
+      const box = `position:absolute;left:${n('left')}px;top:${n('top')}px;width:${n('width')}px;height:${n('height')}px;`;
+      const txt = (text, colr, fcolr, inner) => {
+        const al = g('align') || 'left', ay = g('aligny') || (inner ? 'center' : 'top'), fs = KIT_FONT[g('font')] || 29, c = kitCol(colr);
+        const wrap = g('wrapmultiline') === 'true';
+        return `<div style="${box}display:flex;align-items:${ay === 'center' ? 'center' : 'flex-start'};justify-content:${al === 'center' ? 'center' : al === 'right' ? 'flex-end' : 'flex-start'};text-align:${al};color:${c ? kitRgba(c) : '#fff'};font-size:${fs}px;line-height:1.2;overflow:hidden;white-space:${wrap ? 'normal' : 'nowrap'}"><span style="${wrap ? '' : 'overflow:hidden;text-overflow:ellipsis;'}max-width:100%">${kitText(kitInfo(text, it))}</span></div>`;
+      };
+      if (type === 'image') return kitTex(kids.find(c => c.tagName === 'texture'), box, g('aspectratio') || 'stretch', it);
+      if (type === 'label') return txt(g('label') || '', g('textcolor'), null, false);
+      if (type === 'textbox') {
+        const fs = KIT_FONT[g('font')] || 29, c = kitCol(g('textcolor')), al = g('align') || 'left';
+        return `<div style="${box}color:${c ? kitRgba(c) : '#fff'};font-size:${fs}px;line-height:1.25;text-align:${al};overflow:hidden;white-space:pre-wrap">${kitText(kitInfo(g('label') || '', it))}</div>`;
+      }
+      if (type === 'button') {
+        const f = id === focus, tex = kids.find(c => c.tagName === (f ? 'texturefocus' : 'texturenofocus'));
+        return kitTex(tex, box, 'stretch', it) + txt(g('label') || '', f ? (g('focusedcolor') || g('textcolor')) : g('textcolor'), null, true);
+      }
+      if (type === 'list' || type === 'panel') {
+        const il = kids.find(c => c.tagName === 'itemlayout'), fl = kids.find(c => c.tagName === 'focusedlayout');
+        if (!il) return '';
+        const iw = parseInt(il.getAttribute('width') || '100', 10), ih = parseInt(il.getAttribute('height') || '100', 10), w = n('width'), h = n('height');
+        const hz = (g('orientation') || 'vertical') === 'horizontal';
+        const cols = type === 'panel' ? Math.max(1, Math.floor(w / iw)) : hz ? Math.max(1, Math.ceil(w / iw)) : 1;
+        const rows = type === 'panel' ? Math.max(1, Math.ceil(h / ih)) : hz ? 1 : Math.max(1, Math.ceil(h / ih));
+        const items = kitItems(id === 103 || browse);
+        let inner = '';
+        for (let i = 0; i < Math.min(cols * rows, items.length); i++) {
+          const lay = i === 0 && fl ? fl : il, x0 = (i % cols) * iw, y0 = Math.floor(i / cols) * ih;
+          inner += `<div style="position:absolute;left:${x0}px;top:${y0}px;width:${iw}px;height:${ih}px">${Array.from(lay.children).filter(c => c.tagName === 'control').map(c => kitCtl(c, i === 0 ? focus : -1, items[i], browse)).join('')}</div>`;
+        }
+        return `<div style="${box}overflow:hidden">${inner}</div>`;
+      }
+      return '';
+    }
+    function kitHtml(xml, browse) {
+      const doc = new DOMParser().parseFromString(xml, 'application/xml');
+      if (doc.getElementsByTagName('parsererror').length) return '<div style="color:#f88;font-size:40px;padding:40px">Die XML-Datei hat einen Fehler und kann nicht angezeigt werden.</div>';
+      const dc = doc.querySelector('defaultcontrol'), focus = dc ? parseInt(dc.textContent, 10) : 100;
+      const ctr = doc.querySelector('window > controls');
+      return ctr ? Array.from(ctr.children).filter(c => c.tagName === 'control').map(c => kitCtl(c, focus, kitItems(browse)[0], browse)).join('') : '';
+    }
+    function kitPaint(pid) {
+      const K = deskKit(), kp = K.pages[pid], el = $('kit-prev');
+      if (!kp || !el) return;
+      const xml = (S.overrides || {})['resources/skins/Default/1080i/' + kp.entry.file] || kp.xml;
+      el.innerHTML = `<div id="kit-root" style="position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:#000;font-family:'Segoe UI',Roboto,Arial,sans-serif;overflow:hidden">${kitHtml(xml, /^ordner_/.test(pid))}</div>`;
+      const sc = () => { const r = $('kit-root'); if (r && el.clientWidth) r.style.transform = `scale(${el.clientWidth / 1920})`; };
+      sc(); requestAnimationFrame(sc);
+    }
+    function kitShow(pid) {
+      const K = deskKit(), kp = K.pages[pid];
+      if (!kp) return;
+      const order = kitPageIds(), i = order.indexOf(pid), file = 'resources/skins/Default/1080i/' + kp.entry.file;
+      const xml = (S.overrides || {})[file] || kp.xml, bgs = [...new Set(xml.match(/bg_[a-z0-9_]+\.jpg/g) || [])];
+      const own = (S.overrides || {})[file] != null;
+      modal(`<div class="flex justify-between items-center mb-2 gap-2"><b>📦 ${esc(kp.entry.name)}</b><button class="btn" onclick="closeModal()">Schließen</button></div>
+        <p class="hint mb-2">Paket-Stil: fertig gebaut und beim Export automatisch dabei. Texte, Farben und Positionen änderst du im 💻 Editor (Datei <code>${esc(kp.entry.file)}</code>${own ? ', von dir geändert' : ''})${bgs.length ? ', den Hintergrund direkt hier' : ''}. Die Vorschau zeigt Beispiel-Kacheln.</p>
+        <div id="kit-prev" style="position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#000"></div>
+        <div class="flex flex-wrap gap-2 mt-3">
+          <button class="btn" ${i > 0 ? '' : 'disabled'} onclick="kitShow('${order[i - 1] || pid}')">◀</button>
+          <button class="btn" ${i < order.length - 1 ? '' : 'disabled'} onclick="kitShow('${order[i + 1] || pid}')">▶</button>
+          <button class="btn pri" onclick="closeModal();showCode('${file}')">💻 Im Editor öffnen</button>
+          ${bgs.map(b => `<button class="btn" onclick="kitBgPick('${b}','${pid}')">🎨 Hintergrund ersetzen</button>${S.desk.bg && S.desk.bg[b] ? `<button class="btn" onclick="kitBgReset('${b}','${pid}')">↺ Original-Hintergrund</button>` : ''}`).join('')}
+        </div>`);
+      $('modal-in').style.maxWidth = '64rem';
+      kitPaint(pid);
+    }
+    function kitBgPick(name, pid) {
+      const inp = document.createElement('input');
+      inp.type = 'file'; inp.accept = 'image/*';
+      inp.onchange = () => {
+        const f = inp.files && inp.files[0];
+        if (!f) return;
+        const rd = new FileReader();
+        rd.onload = () => {
+          const im = new Image();
+          im.onload = () => {
+            const c = document.createElement('canvas'); c.width = 1920; c.height = 1080;
+            const x = c.getContext('2d'), k = Math.max(1920 / im.width, 1080 / im.height), w = im.width * k, h = im.height * k;
+            x.drawImage(im, (1920 - w) / 2, (1080 - h) / 2, w, h);
+            S.desk.bg = S.desk.bg || {}; S.desk.bg[name] = c.toDataURL('image/jpeg', .86);
+            save(); kitShow(pid); toast('Hintergrund ersetzt – kommt so in die ZIP.');
+          };
+          im.onerror = () => toast('Das Bild konnte nicht gelesen werden.');
+          im.src = rd.result;
+        };
+        rd.readAsDataURL(f);
+      };
+      inp.click();
+    }
+    function kitBgReset(name, pid) {
+      if (S.desk.bg) delete S.desk.bg[name];
+      save(); kitShow(pid); toast('Original-Hintergrund wiederhergestellt.');
     }
     const DESK_BUILD = (CUSTOM, o) => {
   o = Object.assign({ name: 'Kodi Desktop', author: 'zusatzmetall', ver: '1.4.8', style: 'ubuntu', styles: ['ubuntu', 'windows', 'bunt', 'dunkel', 'retro', 'grafit', 'konsole', 'bergsee', 'evil_links', 'evil_pillen', 'evil_unten', 'evil_reiter', 'evil_mitte', 'itsp'], accent: '', plate: '', plateOp: 66, maxTiles: 120, font: 'font13', shadow: false, autostart: true, autoDef: false, lockBack: true, cols: 9 }, o || {});
@@ -6995,7 +7173,7 @@ if __name__ == '__main__':
         <div class="text-xs font-bold mt-4">2 · Stil wählen <span class="hint" style="display:inline">(auf dem Gerät später in den Einstellungen umschaltbar)</span></div>
         <div class="hint" style="margin:4px 0 0">Klassisch – im Designer frei änderbar:</div>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-1">${cards}</div>
-        <div class="hint" style="margin:8px 0 0">Stil-Paket – fertig gebaut, änderbar über „💻 Editor“. Die mr-evil1-Stile sind mit Dank an mr-evil1 nach seinen Skins gestaltet, „IT('s) Possible Startmenü“ nach dem Startmenü aus dem Team IT('s) Possible.</div>
+        <div class="hint" style="margin:8px 0 0">Stil-Paket – fertig gebaut. Im Designer erscheinen sie als 📦-Reiter mit Vorschau; dort tauschst du den Hintergrund, Feinheiten im „💻 Editor“. Die mr-evil1-Stile sind mit Dank an mr-evil1 nach seinen Skins gestaltet, „IT('s) Possible Startmenü“ nach dem Startmenü aus dem Team IT('s) Possible.</div>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-1">${kcards}</div>
         <div class="text-xs font-bold mt-4">3 · Akzentfarbe <span class="hint" style="display:inline">(Farbe der ausgewählten Kachel, gilt für die klassischen Stile)</span></div>
         <div class="flex items-center gap-3 mt-1"><input type="color" value="${T.accent}" oninput="tplSet('accent',this.value);tplSet('accentOn',true)">
