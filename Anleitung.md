@@ -1711,8 +1711,8 @@ Die Auswahl des Nutzers liegt in `special://profile/addon_data/<addon-id>/deskto
 ### Einsteiger: drei Schritte
 
 1. **Name:** Wie soll das Addon in Kodi heißen? Darunter siehst du die Kodi-Kennung, z.B. `plugin.video.kodidesktop`.
-2. **Stil wählen:** Tippe eine der vier Karten an. Der gewählte Stil ist der **Startstil**. Der Nutzer kann ihn in Kodi später wechseln ([Kapitel 61](#k61)).
-3. **Akzentfarbe:** Das ist die Farbe der ausgewählten Kachel. Mit dem Haken **passend zum Stil** (Standard) nimmt jeder Stil seine eigene Farbe. Ziehst du die Farbe auf einen eigenen Wert, gilt dieser für alle Stile.
+2. **Stil wählen:** Tippe eine der 14 Karten an. Oben stehen die vier **klassischen Stile** (Ubuntu, Windows, Bunt, Dunkel), die du im Designer frei änderst. Darunter das **Stil-Paket** mit Retro, Grafit, Konsole, Bergsee, fünf Stilen nach Skins von mr-evil1 und dem **IT('s) Possible Startmenü**. Diese kommen fertig gebaut mit und lassen sich über **💻 Editor** ändern. Der gewählte Stil ist der **Startstil**. Der Nutzer kann ihn in Kodi später wechseln ([Kapitel 61](#k61)).
+3. **Akzentfarbe:** Das ist die Farbe der ausgewählten Kachel. Mit dem Haken **passend zum Stil** (Standard) nimmt jeder Stil seine eigene Farbe. Ziehst du die Farbe auf einen eigenen Wert, gilt dieser für alle klassischen Stile. Die Paket-Stile behalten ihre Farben.
 
 Dann **✨ Desktop erstellen**. Der Generator fragt vorher, ob das aktuelle Projekt ersetzt werden darf – sichere es bei Bedarf vorher mit **💾 Speichern**. Danach ist das fertige Projekt geladen. **▶ Testen** zeigt die Seiten, **⬇ ZIP exportieren** erzeugt das Addon, die Installation läuft wie in [Kapitel 16](#k16).
 
@@ -1726,7 +1726,7 @@ Mit **⚙ Profi-Optionen** klappst du weitere Einstellungen auf:
 | **Spalten auf dem Desktop (4–10)** | Wie viele Kacheln nebeneinander stehen. Standard **9**. Jede Kachel braucht 180 Pixel Breite (150 Bild + 30 Abstand); das Raster wird mittig auf 1920 Pixel gesetzt. Bei 10 Spalten bleiben nur etwa 75 Pixel Rand pro Seite. |
 | **Max. Symbole auf dem Desktop** | Obergrenze für Kacheln, 12 bis 240, Standard 120. |
 | **Schrift** | Kodi-Schriftname aus dem aktiven Skin, Standard `font13`. |
-| **Stile im Addon** | Welche der vier Stile im Addon stecken. Weniger Stile ergeben ein kleineres ZIP. Der Startstil ist immer dabei. Er steht an erster Stelle und ist die Voreinstellung der Auswahl in Kodi. |
+| **Stile im Addon** | Welche der 14 Stile im Addon stecken. Weniger Stile ergeben ein kleineres ZIP. Der Startstil ist immer dabei und ist die Voreinstellung der Auswahl in Kodi. Mindestens ein klassischer Stil bleibt immer dabei. |
 | **Eigene Farbe für die Beschriftung unter den Symbolen** | Farbe und Deckkraft der **Platte** unter jeder Kachel. Ohne Haken hat jeder Stil seine eigene Farbe (Ubuntu Aubergine, Windows Dunkelblau, Bunt Violett, Dunkel Nachtblau). Die Schrift ist immer weiß. |
 | **Schrift mit Schatten** | Standard aus – scharfe Schrift liest sich auf der farbigen Platte besser. |
 | **Zurück-Taste auf dem Desktop sperren** | Standard **an**: Zurück schließt den Desktop nicht, es erscheint nur ein Hinweis. Beenden geht über das ⏻-Symbol oder das Startmenü ([Kapitel 63](#k63)). Ohne Haken schließt Zurück den Desktop wie bei jedem Addon. |
@@ -1746,7 +1746,8 @@ Mit **⚙ Profi-Optionen** klappst du weitere Einstellungen auf:
 | **Langes Drücken, Rechtsklick, Taste C** | Kontextmenü der Kachel (siehe unten). |
 | **Start-Knopf** | Startmenü (siehe unten). |
 | **＋** | Addons und Scripte auswählen und auf den Desktop legen. |
-| **✎** | **Anordnen** an/aus: erst die Kachel antippen, dann den Zielplatz. |
+| **✎** | **Anordnen** an/aus: erst die Kachel antippen, dann den Zielplatz. Landet sie auf einer anderen Kachel, fragt der Desktop: **Hierhin verschieben** oder **Beide in einen neuen Ordner** (bzw. **In Ordner legen**). |
+| **🎨** | **Nächstes Design**: wechselt sofort zum nächsten Stil. In den Addon-Einstellungen abschaltbar („Knopf „Nächstes Design“ in der Leiste zeigen“). |
 | **★ / ⚙** | Kodi-Favoriten bzw. Kodi-Einstellungen. |
 | **⏻** | Auswahl „Desktop schließen“ oder „Kodi beenden / Herunterfahren …“. |
 | **Zurück-Taste / Esc** | Auf dem Desktop **gesperrt** (nur ein Hinweis, falls die Sperre an ist). In der Ordner-Ansicht geht es eine Ebene hoch. |
@@ -1758,6 +1759,8 @@ Mit **⚙ Profi-Optionen** klappst du weitere Einstellungen auf:
 | Addon oder Skript hinzufügen | Liste der installierten Addons, jeweils mit Original-Icon |
 | Menü aus einem Addon hinzufügen | Siehe „Menüs als Kacheln“ unten |
 | Kodi-Verknüpfung hinzufügen | Favoriten, Dateien, Videos, Musik, Bilder, Live TV, Addon-Browser, Einstellungen |
+| Android-App hinzufügen | Nur auf Android-Geräten: installierte Apps auswählen, mehrere nacheinander möglich |
+| Neuen Ordner anlegen | Leerer Ordner mit frei wählbarem Namen |
 | Symbole anordnen (an/aus) | wie ✎ |
 | Design wechseln | Wählt einen der Stile; gilt **sofort** |
 | Desktop-Einstellungen | Öffnet die Addon-Einstellungen; ein geändertes Design wird nach dem Schließen sofort übernommen |
@@ -1766,7 +1769,15 @@ Mit **⚙ Profi-Optionen** klappst du weitere Einstellungen auf:
 
 ### Das Kontextmenü einer Kachel
 
-Kachel verschieben … · Eine Stelle nach vorn / nach hinten · Leerfeld davor / danach einfügen (bzw. Leerfeld entfernen) · Kachel umbenennen (bei Menü-Kacheln) · **Ansicht: Kodi-Standard verwenden / im Desktop-Look zeigen** · Einstellungen des Addons · Vom Desktop entfernen. Dazu kommen die Einträge zum Hinzufügen und zum Wechseln des Designs.
+Kurz und nach Gruppen sortiert: **Öffnen** · **In Ordner legen …** (mit einer anderen Kachel zusammen, in einen vorhandenen Ordner oder neuer Ordner) · **Anordnen …** (verschieben, eine Stelle vor/zurück, Leerfeld davor/danach) · **Optionen …** (umbenennen, **Ansicht: Kodi-Standard verwenden / im Desktop-Look zeigen**, Einstellungen des Addons) · **Entfernen** · **Hinzufügen …** · **Desktop …** (Anordnen an/aus, Design wechseln, Desktop als Favorit speichern, Kodi-Favoriten, Einstellungen). Bei Ordnern: Öffnen, Umbenennen, Anordnen, Auflösen, Löschen.
+
+### Ordner
+
+Kachel auf Kachel ergibt einen Ordner: im Kontextmenü **In Ordner legen … → Mit einer anderen Kachel zusammen**, danach die zweite Kachel antippen, oder mit **✎** eine Kachel auf eine andere legen. Der Name ist frei wählbar (Vorschlag „Ordner“, „Ordner 2“ …). Die Ordner-Kachel zeigt die ersten vier Symbole als kleine Vorschau. Im Ordner führt die erste Kachel und die Zurück-Taste zum Desktop zurück; **Hinzufügen** legt neue Kacheln direkt in den offenen Ordner.
+
+### Android-Apps
+
+Auf Android-Geräten (Fire TV, Android TV, Handy, Tablet) holt **Hinzufügen → Android-App** installierte Apps als Kachel auf den Desktop. Ein Klick auf die Kachel startet die App.
 
 ### Menüs als Kacheln
 
@@ -1782,7 +1793,7 @@ Die Kachel öffnet das Menü danach in der **Ordner-Ansicht** im Stil des Deskto
 
 ### Design wechseln
 
-Zwei Wege: **Startmenü → Design wechseln** oder **Addon-Einstellungen → Design** (Ubuntu, Windows, Bunt, Dunkel). Beide wirken sofort, ohne Neustart des Addons. Die Auswahl wird gemerkt.
+Drei Wege: der Knopf **🎨 Nächstes Design** in der Leiste, **Startmenü → Design wechseln** oder **Addon-Einstellungen → Design** (je nach Auswahl im Assistenten bis zu 14 Stile). Alle wirken sofort, ohne Neustart des Addons. Die Auswahl wird gemerkt, auch ein offener Ordner bleibt offen.
 
 <a id="k62"></a>
 
@@ -1796,6 +1807,7 @@ Nach dem Erstellen ist das Ergebnis ein **ganz normales Projekt**. Du kannst all
 |---|---|
 | `home`, `home_win`, `home_bunt`, `home_dunkel` | Desktop je Stil: Hintergrund, **Kachel-Raster** (Liste mit der Kodi-ID 100), Taskleiste |
 | `ordner`, `ordner_win`, `ordner_bunt`, `ordner_dunkel` | Ordner-Ansicht je Stil: Liste mit **„Automatisch aus Kodi“** ([Kapitel 19](#k19)) und Taskleiste |
+| `home_retro` … `home_itsp`, `ordner_retro` … `ordner_itsp` | **Stil-Paket**: kommt beim Export fertig dazu (Fenster, Bilder, Einträge in `pages.json`). Nicht im Designer, aber im **💻 Editor** als Datei änderbar. |
 
 Mit der Auswahl „Stile im Addon“ im Assistenten gibt es entsprechend weniger Seiten. Der Startstil steht an erster Stelle.
 

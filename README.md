@@ -60,7 +60,7 @@ Alles dazu steht im Handbuch: **[Anleitung.md](Anleitung.md), Teil I (Kapitel 59
 
 **Gestalten**
 
-- ✨ **Vorlagen-Assistent:** In drei Klicks zum fertigen **Kodi Desktop** mit vier Stilen (Ubuntu, Windows, Bunt, Dunkel).
+- ✨ **Vorlagen-Assistent:** In drei Klicks zum fertigen **Kodi Desktop** mit bis zu 14 Stilen: Ubuntu, Windows, Bunt, Dunkel, Retro, Grafit, Konsole, Bergsee, fünf Stile nach Skins von mr-evil1 und das IT('s) Possible Startmenü. Mit Ordnern, Android-Apps und Knopf „Nächstes Design“ in der Leiste.
 - 🎨 **Visueller Menü-Editor** auf einer 1920×1080-Bühne: Buttons, Texte, Flächen, Poster, eigene Bilder, Fortschrittsbalken, Cover – ziehen, Größe ändern, fertig.
 - 🧩 **Widgets & Info-Widgets** (siehe oben), **Listen**, **Kachel-Raster**, **Karussell**, echte **Ein/Aus-Schalter**, **Regler** für Lautstärke und Spulen, **Textbox**, **Laufschrift**, **Videofenster**, **Visualisierung**, **RSS-Ticker**.
 - 🖼 **Alles ist anklickbar:** Jedes Element kann eine Aktion bekommen – auch Bilder, Texte und Flächen.
