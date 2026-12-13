@@ -963,6 +963,71 @@ def on_back(window):
     return False
 
 
+RIVALS = {'script.itspossible.start': 'autostart'}
+_RIVAL = {'done': False}
+
+
+def autostart_on():
+    try:
+        return ADDON.getSettingBool('kfe_autostart')
+    except Exception:
+        return ADDON.getSetting('kfe_autostart') == 'true'
+
+
+def find_rivals():
+    res = rpc('Addons.GetAddons', {'type': 'xbmc.service', 'enabled': True})
+    ids = [a.get('addonid') for a in (res or {}).get('addons') or [] if a.get('addonid')]
+    out = []
+    for aid in sorted(set(ids)):
+        if aid == ADDON_ID:
+            continue
+        key = RIVALS.get(aid, 'kfe_autostart')
+        try:
+            other = xbmcaddon.Addon(aid)
+            if other.getSetting(key) == 'true':
+                out.append((aid, key, other.getAddonInfo('name') or aid))
+        except Exception:
+            continue
+    return out
+
+
+def _rivals_file():
+    d, _ = cfg_file()
+    return d, os.path.join(d, 'rivals.json')
+
+
+def check_rivals():
+    try:
+        if not autostart_on():
+            return
+        d, f = _rivals_file()
+        try:
+            with open(f, 'r', encoding='utf-8') as fh:
+                asked = set(json.load(fh))
+        except Exception:
+            asked = set()
+        rivals = [r for r in find_rivals() if r[0] not in asked]
+        if not rivals:
+            return
+        names = ', '.join(r[2] for r in rivals)
+        yes = xbmcgui.Dialog().yesno(ADDON_NAME, 'Beim Kodi-Start öffnet sich auch: %s\nDas legt sich über %s.\n\nSoll es beim Kodi-Start aus bleiben? Von Hand öffnen geht weiter.' % (names, ADDON_NAME), nolabel='Nein', yeslabel='Ja, aus')
+        for aid, key, nm in rivals:
+            if yes:
+                try:
+                    xbmcaddon.Addon(aid).setSetting(key, 'false')
+                except Exception as exc:
+                    xbmc.log('[%s] Autostart von %s: %s' % (ADDON_NAME, aid, exc), xbmc.LOGWARNING)
+            asked.add(aid)
+        if not os.path.isdir(d):
+            os.makedirs(d)
+        with open(f, 'w', encoding='utf-8') as fh:
+            json.dump(sorted(asked), fh)
+        if yes:
+            notify('Beim Kodi-Start aus: %s' % names)
+    except Exception as exc:
+        xbmc.log('[%s] Andere Startmenüs: %s' % (ADDON_NAME, exc), xbmc.LOGWARNING)
+
+
 def on_page(window, page_id):
     st = style_of_page(page_id)
     if st is None:
@@ -987,6 +1052,11 @@ def on_page(window, page_id):
     _reset_modes(window)
     window.setProperty('desk.folder', str(_VIEW['folder']) if _VIEW['folder'] >= 0 else '')
     fill(window)
+    if not _RIVAL['done']:
+        _RIVAL['done'] = True
+        t = threading.Timer(1.5, check_rivals, ())
+        t.daemon = True
+        t.start()
 
 
 def focus_pos(window):
@@ -6160,12 +6230,10 @@ AUTOSTART = ${auto ? 'True' : 'False'}
 ${BOOT_PY}
 
 
-def gui_calm():
-    if xbmc.getCondVisibility('System.HasActiveModalDialog'):
-        return False
+def gui_quiet(waited):
     if xbmc.getCondVisibility('Window.IsActive(busydialog) | Window.IsActive(busydialognocancel) | Window.IsActive(progressdialog)'):
         return False
-    return True
+    return waited > 4 or not xbmc.getCondVisibility('System.HasActiveModalDialog')
 
 
 def wait_calm(monitor, need, limit, name=''):
@@ -6176,7 +6244,7 @@ def wait_calm(monitor, need, limit, name=''):
             return False
         waited += 0.5
         win = xbmcgui.getCurrentWindowId()
-        quiet = gui_calm()
+        quiet = gui_quiet(waited)
         calm = calm + 0.5 if ((win == 10000 or waited > 12) and quiet) else 0.0
         if calm >= need:
             return True
@@ -6191,7 +6259,7 @@ def launch(monitor):
     run_key = 'kfe.run.' + aid
     ok_key = 'kfe.ok.' + aid
     home = xbmcgui.Window(10000)
-    need = max(1.0, min(float(DELAY), 10.0))
+    need = max(0.5, min(float(DELAY), 10.0))
     xbmc.log('[%s] Autostart: warte kurz auf Kodi und andere Dienste' % name, xbmc.LOGINFO)
     if not wait_calm(monitor, need, 30.0, name):
         return
@@ -6255,7 +6323,7 @@ if __name__ == '__main__':
       F['icon.png'] = { b64: A.icon ? b64(A.icon) : mkImg(512, 512, 'image/png', 1) };
       F['fanart.jpg'] = { b64: A.fanart ? b64(A.fanart) : S.bgImg ? b64(S.bgImg) : mkImg(1920, 1080, 'image/jpeg', .12) };
       A.shots.forEach((d, i) => { F[shots[i]] = { b64: b64(d) }; });
-      F['addon.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<addon id="${id}" version="${esc(m.ver)}" name="${esc(m.name)}" provider-name="${esc(m.author)}">\n <requires>\n <import addon="xbmc.python" version="${PY[S.kodi]}"/>${allDeps().map(d => `\n <import addon="${esc(d)}"/>`).join('')}\n </requires>\n <extension point="xbmc.python.pluginsource" library="addon.py"><provides>video</provides></extension>${M.autostart || extHas() ? '\n <extension point="xbmc.service" library="service.py"/>' : ''}\n ${meta}\n</addon>`;
+      F['addon.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<addon id="${id}" version="${esc(m.ver)}" name="${esc(m.name)}" provider-name="${esc(m.author)}">\n <requires>\n <import addon="xbmc.python" version="${PY[S.kodi]}"/>${allDeps().map(d => `\n <import addon="${esc(d)}"/>`).join('')}\n </requires>\n <extension point="xbmc.python.pluginsource" library="addon.py"><provides>video</provides></extension>${M.autostart || extHas() ? '\n <extension point="xbmc.service" library="service.py" start="startup"/>' : ''}\n ${meta}\n</addon>`;
       
       if (allSettings().length) F['resources/settings.xml'] = settingsXml();
       F[MEDIA + 'white.png'] = { b64: mkWhite() };
@@ -6685,7 +6753,7 @@ if __name__ == '__main__':
   S.theme = { primary: '#5a2450', focus: o.accent || '#e95420', bg: '#2c001e', rad: 30, anim: 'fade' };
   S.mod.shadow = !!o.shadow; S.mod.fzoom = false; S.mod.ftc = '#ffffff'; S.mod.font = o.font || 'font13';
   S.mod.hooks = true; S.mod.autostart = !!o.autostart; S.mod.autoDef = !!o.autoDef;
-  S.mod.backMode = o.lockBack === false ? 'exit' : 'stay'; S.mod.exitOwn = o.lockBack !== false; S.mod.cleanPy = o.cleanPy !== false; S.mod.autoDelay = 2; S.mod.retMenu = true; S.mod.ctx = true; S.mod.deeplinks = true;
+  S.mod.backMode = o.lockBack === false ? 'exit' : 'stay'; S.mod.exitOwn = o.lockBack !== false; S.mod.cleanPy = o.cleanPy !== false; S.mod.autoDelay = 1; S.mod.retMenu = true; S.mod.ctx = true; S.mod.deeplinks = true;
   S.bgImg = makeBg();
   S.assets.icon = addonIcon(); S.assets.fanart = S.bgImg;
 
