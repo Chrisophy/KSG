@@ -70,6 +70,7 @@ Mit dem Generator baust du ein **echtes Kodi-Video-Addon mit einem selbst gestal
 
 42. [Unterschiede zwischen Vorschau und Kodi](#k42)
 43. [Fehlerbehebung und häufige Fragen](#k43)
+    - 43a. [Der KI-Helfer 🤖](#k43a)
 44. [Tastenkürzel](#k44)
 
 **Teil G – Titan-Modus: dein eigener Kodi-Skin**
@@ -143,7 +144,7 @@ Der Generator erzeugt ein ganz normales **Kodi-Video-Addon** (`plugin.video.…`
 
 | Bereich | Inhalt |
 |---|---|
-| **Kopfzeile oben** | 🗑 Neu · ❓ So geht's · 📂 Vorlagen · ✨ Desktop-Vorlage · 🧩 Widgets · 📦 Fremd-Addon · ⚡ Titan · ↩ Rückgängig · ↪ Wiederholen · ▶ Testen · ✔ Prüfen · 💻 Editor · 🛠 Modding · ⬇ ZIP exportieren · 🚪 Beenden |
+| **Kopfzeile oben** | 🗑 Neu · ❓ So geht's · 🤖 KI-Helfer · 📂 Vorlagen · ✨ Desktop-Vorlage · 🧩 Widgets · 📦 Fremd-Addon · ⚡ Titan · ↩ Rückgängig · ↪ Wiederholen · ▶ Testen · ✔ Prüfen · 💻 Editor · 🛠 Modding · ⬇ ZIP exportieren · 🚪 Beenden |
 | **Links** | Live-Ansicht-Schalter und die Bereiche 1 · Projekt, 2 · Hinzufügen, 3 · Design, 4 · Werkzeuge, 5 · Addon-Bilder & Dateien (dort auch 🧩 Fremd-Addon einbinden), 6 · Modding für Profis, ✨ Vorlagen (🖥 Kodi Desktop erstellen), 7 · ⚡ Titan-Modus, Projekt sichern |
 | **Mitte** | Seiten-Leiste und die **Bühne** (1920×1080, so groß wie ein Full-HD-Fernseher) |
 | **Rechts** | **Eigenschaften** des markierten Elements |
@@ -449,6 +450,8 @@ Findet unter anderem:
 - bei Fremd-Addons: eine ZIP fehlt im Speicher dieses Geräts, es gibt noch keine Menüeinträge oder eine Adresse ist keine gültige Kodi-Adresse.
 
 ⚠️ **Warnungen** solltest du beheben, 💡 **Hinweise** sind nur Tipps. Beim Export erscheint die Liste automatisch, wenn es Warnungen gibt – du kannst aber trotzdem exportieren.
+
+🤖 **Erklären & reparieren** öffnet den KI-Helfer: Er erklärt jede Meldung in einfachen Worten, zeigt das betroffene Element und repariert, was sicher geht ([Kapitel 43a](#k43a)).
 
 ### 💻 Editor
 
@@ -1194,6 +1197,61 @@ Der Browser erkennt Ordner und Videos an Kodis Verzeichnis-Abfrage. Liefert die 
 | LibreELEC / CoreELEC | `/storage/.kodi/temp/kodi.log` |
 | Android | `Android/data/org.xbmc.kodi/files/.kodi/temp/kodi.log` |
 | macOS | `~/Library/Logs/kodi.log` |
+
+<a id="k43a"></a>
+
+## 43a. Der KI-Helfer 🤖
+
+Der KI-Helfer ist ein kleiner Assistent direkt im Generator. Er arbeitet **komplett offline im Browser** – ohne Internet-KI, ohne Konto und ohne API-Schlüssel. Deine Daten verlassen den Browser nie.
+
+**Öffnen:** Kopfzeile → **🤖 KI-Helfer**. Oder im Fenster **✔ Prüfen** → **🤖 Erklären & reparieren**. Nach dem Schließen holt ihn der runde 🤖-Knopf unten rechts zurück.
+
+Der Helfer kann drei Dinge:
+
+| Aufgabe | So fragst du | Was passiert |
+|---|---|---|
+| ❓ **Fragen beantworten** | „Wie installiere ich das Addon?“, „Was ist ein Widget?“, „Zurück wirft mich raus“ | Er sucht die passende Stelle in diesem Handbuch, zeigt sie und bietet passende Knöpfe an (z.B. **🧩 Widgets** oder **⬇ ZIP exportieren**). Passt ein Kodi-Befehl aus der 📚 Befehlsliste, kannst du ihn gleich als Button einfügen. |
+| 🧱 **Seiten bauen** | „Menü mit 6 Kacheln für Kinderfilme in Blau“ | Er legt die Seite an, setzt Titel, Kacheln, Farben und einen Zurück-Button und verlinkt sie von der Startseite. |
+| 🔧 **Fehler erklären und reparieren** | „Prüfe mein Projekt“ | Er erklärt jede Meldung von ✔ Prüfen in einfachen Worten, zeigt das betroffene Element und repariert, was sicher geht. |
+
+### Seiten bauen lassen
+
+Schreib in einem Satz, was du willst. Der Helfer achtet auf diese Angaben:
+
+| Angabe | Beispiele |
+|---|---|
+| **Anzahl und Art** | „6 Kacheln“, „4 Buttons“, „Liste mit 5 Einträgen“ |
+| **Thema oder Name** | „für Kinderfilme“, „Seite Musik“, „Seite namens Kino“, „Sport-Seite“ |
+| **Eigene Beschriftungen** | „mit Filme, Serien, Musik und Live TV“, „3 Buttons: Play, Pause, Stopp“ |
+| **Farbe** | „in Blau“, „dunkelrot“, „mit schwarzem Hintergrund“ |
+| **Zusätze** | „mit Uhr“, „mit Datum“, „mit Beenden-Button“, „ohne Zurück“ |
+| **Wohin** | neue Seite (Standard), „Startseite“, „auf dieser Seite“ |
+
+- **Passende Ziele:** Kacheln wie *Filme, Serien, Musik, Live TV, Favoriten, Wetter, Einstellungen* öffnen gleich das richtige Kodi-Fenster. **Genre-Kacheln** wie *Action, Komödie, Zeichentrick* zeigen die Filme bzw. Serien deiner Kodi-Bibliothek mit diesem Genre (deutsche und englische Genre-Namen). *Weihnachtsfilme* sucht Filme mit Weihnachten im Titel oder Inhalt.
+- **Themen mit Vorschlägen:** Kinder, Filme, Serien, Musik, Radio, Live TV, Doku, Horror, Weihnachten, Sport, Nachrichten, System, Steuerung und Startseite. Ohne Thema heißen die Kacheln „Kachel 1“, „Kachel 2“ …
+- **Kacheln ohne Ziel** meldet der Helfer. Mit **🔗 Für jede eine eigene Seite anlegen** bekommt jede Kachel eine eigene Unterseite.
+- **Vorhandene Seiten:** Hat die Startseite oder die aktuelle Seite schon Elemente, fragt er vorher: **Neu aufbauen** oder **Lieber als neue Seite**.
+- **Nachbessern:** Direkt danach reichen kurze Sätze wie „in Rot“, „nur 4“, „mit Uhr“, „als Liste“ oder „mit Beenden“.
+- **Einzelne Teile:** „Füge einen Beenden-Button hinzu“, „Button für Favoriten“, „Füge das Widget Neue Filme hinzu“, „Uhr hinzufügen“ – das landet an einer freien Stelle der aktuellen Seite.
+- **Design:** „Mach das Design Netflix“, „Mach alles grün“, „Hintergrund schwarz“.
+- **Rückgängig:** Jede Änderung des Helfers machst du mit **↩ Rückgängig** in seiner Antwort wieder weg.
+
+### Fehler erklären und reparieren
+
+Sag „Prüfe mein Projekt“ (oder tippe in ✔ Prüfen auf **🤖 Erklären & reparieren**). Zu jeder Meldung gibt es:
+
+- eine **Erklärung** in einfachen Worten,
+- **👁 Zeigen** – springt zur Seite und markiert das Element,
+- **🔧 Reparieren**, wenn es eine sichere Lösung gibt – z.B. Zurück-Button einfügen, Button auf der Startseite anlegen, fehlendes Ziel setzen, Merker-Namen vergeben, Widget-Pfad ergänzen.
+
+**🔧 Alles Sichere reparieren** erledigt alle sicheren Reparaturen auf einmal. Danach prüft der Helfer neu und zeigt, was noch übrig ist.
+
+### Grenzen
+
+- Der Helfer versteht **kurze, einfache Sätze** – er ist kein freier Chat wie eine Online-KI.
+- Er **schreibt keinen Code** und ändert keine Dateien im 💻 Editor.
+- Seine Antworten kommen **aus diesem Handbuch**. Findet er nichts Eindeutiges, schlägt er passende Kapitel vor.
+- Genre-Kacheln brauchen Filme bzw. Serien in der **Kodi-Bibliothek** mit Genre-Angaben.
 
 <a id="k44"></a>
 

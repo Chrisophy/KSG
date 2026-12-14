@@ -13,7 +13,18 @@
 
 ---
 
-## 🆕 Neu im Update vom 14.11.2026
+## 🆕 Neu im Update vom 14.12.2026
+
+| | Neuheit | Was sie bringt |
+|---|---|---|
+| 🤖 | **KI-Helfer (offline)** | Ein kleiner Assistent in der Kopfzeile. Er **beantwortet Fragen** aus dem Handbuch, **baut Seiten nach Wunsch** („Menü mit 6 Kacheln für Kinderfilme in Blau“) und **erklärt und repariert** die Meldungen von ✔ Prüfen. Läuft komplett im Browser – ohne Internet-KI, ohne Konto, ohne API-Schlüssel. |
+| 🎨 | **Kodi Desktop mit 14 Designs** | Die Desktop-Vorlage bringt jetzt 14 Stile mit – die vier klassischen plus Retro, Grafit, Konsole, Bergsee, fünf Stile nach Skins von mr-evil1 und „IT('s) Possible Startmenü“. Im Designer zeigen 📦-Reiter eine Vorschau. |
+
+Alles dazu im Handbuch: **[Kapitel 43a](Anleitung.md#k43a)** (KI-Helfer) und **Teil I** (Kodi Desktop).
+
+---
+
+## Frühere Neuerungen – Update vom 14.11.2026
 
 | | Neuheit | Was sie bringt |
 |---|---|---|
@@ -60,6 +71,7 @@ Alles dazu steht im Handbuch: **[Anleitung.md](Anleitung.md), Teil I (Kapitel 59
 
 **Gestalten**
 
+- 🤖 **KI-Helfer (offline):** Beantwortet Fragen aus dem Handbuch, baut Seiten nach Wunsch und erklärt bzw. repariert die Meldungen von ✔ Prüfen – ohne Internet-KI.
 - ✨ **Vorlagen-Assistent:** In drei Klicks zum fertigen **Kodi Desktop** mit bis zu 14 Stilen: Ubuntu, Windows, Bunt, Dunkel, Retro, Grafit, Konsole, Bergsee, fünf Stile nach Skins von mr-evil1 und das IT('s) Possible Startmenü. Mit Ordnern, Android-Apps und Knopf „Nächstes Design“ in der Leiste.
 - 🎨 **Visueller Menü-Editor** auf einer 1920×1080-Bühne: Buttons, Texte, Flächen, Poster, eigene Bilder, Fortschrittsbalken, Cover – ziehen, Größe ändern, fertig.
 - 🧩 **Widgets & Info-Widgets** (siehe oben), **Listen**, **Kachel-Raster**, **Karussell**, echte **Ein/Aus-Schalter**, **Regler** für Lautstärke und Spulen, **Textbox**, **Laufschrift**, **Videofenster**, **Visualisierung**, **RSS-Ticker**.
